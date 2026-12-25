@@ -1,0 +1,725 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in,top=0.8in,bottom=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Fb}{\overline{\mathbb{F}}_p}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pol}{\mathrm{Pol}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\G}{\Gamma}
+\newcommand{\lc}{\mathrm{lc}}
+\newcommand{\Res}{\mathrm{Res}}
+
+\title[Functions avoiding a subgroup of slopes]{Functions over a prime field whose slopes avoid a multiplicative subgroup, and planes of prime order with a large homology group}
+\author{Yudai Kobayashi}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $p$ be a prime, $k\ge3$ a divisor of $p-1$ and $C$ the subgroup of index $k$ in $\F_p^*$. We show that if $p>k^{10}$ and $f\colon\F_p\to\F_p$ is such that $x\mapsto f(x)-cx$ is a permutation for every $c\in C\cup\{0\}$, then $f$ is affine. For $k=4$ we show this for all $p$. For $k=6$ there are non-affine examples for $p=13,19,31,37$. As a consequence, a projective plane of prime order $p$ which is $(P,\ell)$-transitive and has a group $H$ of homologies with centre $P$ is Desarguesian if $|H|\ge(p-1)/4$, or if $p>k^{10}$ for $k=(p-1)/|H|$. The proof has three parts: the power sums $\sum_x x^tf(x)^i$ vanish on a square $1\le t,i\le (p-1)/k$, which forces more than half of the graph of $f$ onto a curve of bidegree $(\alpha,\beta)$ with $\alpha+\beta\le k$; an absolutely irreducible curve other than the graph itself contains only $O(k^4\sqrt p)$ points of the graph, by Weil's bound; and the two statements are incompatible for $p>k^{10}$.
+\end{abstract}
+\maketitle
+\noindent\textit{Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.}
+
+\section{Results}
+
+Throughout, $p$ is an odd prime, $k$ is a divisor of $p-1$, $e=(p-1)/k$, and
+\[C=\{c\in\F_p^*:c^e=1\}=\{t^k:t\in\F_p^*\}\]
+is the subgroup of index $k$ in $\F_p^*$. For $f\colon\F_p\to\F_p$ we write $f-c\,\id$ for the map $x\mapsto f(x)-cx$, and we call $f$ \emph{affine} if $f(x)=\lambda x+\mu$ for some $\lambda,\mu\in\F_p$.
+
+\begin{theorem}\label{thm:G}
+Let $k\ge3$ and let $p\equiv1\pmod k$ be a prime with $p>k^{10}$. If $f-c\,\id$ is a permutation of $\F_p$ for every $c\in C\cup\{0\}$, then $f$ is affine.
+\end{theorem}
+
+For $k=2$ and $k=3$ the statement holds for all $p$ (for $k=1$ there is no such $f$). These cases are known: $k=2$ is a special case of the theorem of R\'edei and Megyesi~\cite{Re70} (a set of $p$ points of $\AG(2,p)$ which is not a line determines at least $(p+3)/2$ directions), and $k=3$ was obtained in~\cite{Ko26} from a theorem of G\'acs~\cite{Ga03}. We give short self-contained proofs of both in \S\ref{sec:23} (Propositions~\ref{prop:k2} and~\ref{prop:k3}), so that nothing in this paper depends on~\cite{Re70}, \cite{Ga03} or~\cite{Ko26}. For $k=4$ no condition on $p$ is needed either:
+
+\begin{theorem}\label{thm:4}
+Let $p\equiv1\pmod4$ be prime and let $C$ be the subgroup of index $4$ in $\F_p^*$. If $f-c\,\id$ is a permutation of $\F_p$ for every $c\in C\cup\{0\}$, then $f$ is affine.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:4} uses no computer for $p\ne13$. For $p=13$ the general argument does not apply, and the proof is a case distinction with $52$ cases, which was found by a program and is printed in full in Appendix~\ref{sec:p13}, where it can be checked by hand.
+
+Some condition on $p$ is needed in Theorem~\ref{thm:G} when $k=6$: an exhaustive search finds non-affine $f$ for $p=13,19,31,37$ (Remark~\ref{rem:six}). For $k=5$ the search finds only affine $f$ for $p=11,31,41$; the primes $61\le p<5^{10}$, $p\equiv1\pmod 5$, are not covered by anything in this paper (see Remark~\ref{rem:thresholds}).
+
+Let $\Pi$ be a projective plane. A collineation fixing every point of a line $\ell$ and every line through a point $P$ is an \emph{elation} if $P\in\ell$ and a \emph{homology} if $P\notin\ell$; $\Pi$ is \emph{$(P,\ell)$-transitive}, for $P\in\ell$, if its $(P,\ell)$-elations form a group whose order is the order of $\Pi$.
+
+\begin{theorem}\label{thm:plane}
+Let $\Pi$ be a projective plane of prime order $p$ which is $(P,\ell)$-transitive for a point $P$ on a line $\ell$. Let $B$ be a line with $P\notin B$, let $H$ be a group of homologies with centre $P$ and axis $B$, and put $k=(p-1)/|H|$ (an integer, see \S\ref{sec:plane}). If $k\le4$, or if $p>k^{10}$, then $\Pi$ is Desarguesian.
+\end{theorem}
+
+The cases $k=1$ and $k=2$ are attributed to Ostrom~\cite{Os57} and Evans~\cite{Ev89} (we have not read these two papers and do not use them), the case $k=3$ is~\cite{Ko26}. The proof in \S\ref{sec:plane} covers all cases. As the conclusion is self-dual, the dual statement also holds.
+
+The intermediate results may be of independent use. Let $\G=\{(x,f(x)):x\in\F_p\}$ be the graph of an $f$ as in Theorem~\ref{thm:G}, affine or not, with no condition on $p$ other than those stated.
+\begin{itemize}
+\item \emph{Lines} (Lemma~\ref{lem:L}, $k\ge2$): a line $L\not\supseteq\G$ contains fewer than $2k^2\sqrt p+4k^2$ points of $\G$. (For $k\ge3$ it also contains at most $p-2e$ points of $\G$, by Lemma~\ref{lem:E}; this is better for small $p$.)
+\item \emph{Hyperbolas} (Lemma~\ref{lem:H}, $k\ge2$): a curve $(x-x_0)(y-y_0)=D\ne0$ contains fewer than $(4k^2+4k)\sqrt p$ points of $\G$.
+\item \emph{Other curves} (Lemma~\ref{lem:X}, $k\ge 2$): an absolutely irreducible curve of bidegree $(\alpha,\beta)\ne(1,1)$, $\alpha,\beta\ge1$, contains at most about $(k-1)^2\,2\alpha\beta\sqrt p+(k-1)\sqrt{2p}$ points of $\G$ (see the lemma for the exact bound).
+\item \emph{Structure} (Proposition~\ref{prop:S}, $k\ge3$, $e\ge4k(k-1)$): after exchanging $x$ and $y$ if necessary, there is a polynomial of bidegree $(\alpha,\beta)$, $\alpha,\beta\ge1$, $\alpha+\beta\le k$, vanishing at all but at most $(k-\alpha-\beta)\frac e2+2\alpha(k-1)$ points of $\G$; in particular at more than half of them.
+\end{itemize}
+The last item is related to a conjecture of Ball and G\'acs~\cite{BG09}; see \S\ref{sec:related}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The hypothesis}
+Slopes (directions) of lines in $\AG(2,p)=\F_p^2$ are elements of $\F_p\cup\{\infty\}$; the slope of the line through two points $P\ne Q$ is denoted by $\mathrm{slope}(P,Q)$. Put
+\[\cD=C\cup\{0,\infty\},\qquad |\cD|=e+2 .\]
+Let $\G$ be the graph of a function $f\colon\F_p\to\F_p$. A vertical line contains exactly one point of $\G$, and for $c\in\F_p$ the lines of slope $c$ are the sets $\{y-cx=t\}$, $t\in\F_p$. Hence $f-c\,\id$ is a permutation for all $c\in C\cup\{0\}$ if and only if
+\begin{equation}\tag{P}\label{P}
+\text{every line whose slope lies in $\cD$ contains exactly one point of $\G$.}
+\end{equation}
+Equivalently, no two points of $\G$ span a line with slope in $\cD$. In particular $f$ is a permutation: the points of $\G$ have distinct $x$-coordinates and distinct $y$-coordinates. Property~\eqref{P} of a $p$-set $\G$ is preserved by translations, by $(x,y)\mapsto(x,\gamma y)$ with $\gamma\in C$, and by the exchange $(x,y)\mapsto(y,x)$ of the coordinates (which replaces a slope $c$ by $1/c$, and $\cD$ is closed under $c\mapsto1/c$). \emph{From now on $\G$ is a set of $p$ points with property~\eqref{P}.}
+
+\subsection{Vanishing of power sums on a square}
+\begin{lemma}\label{lem:square}
+Let $k\ge2$ and put $M_{t,i}=\sum_{(x,y)\in\G}x^ty^i$ (with $0^0=1$). Then $M_{t,i}=0$ for all $0\le t,i\le e$ with $t+i\le p-2$. For $k\ge3$ the last condition holds for all $0\le t,i\le e$.
+\end{lemma}
+\begin{proof}
+Recall that $\sum_{z\in\F_p}z^n=0$ for $0\le n\le p-2$. If $k\ge3$ we have $2e\le p-2$. As $\G$ is the graph of a permutation, $M_{t,0}=\sum_xx^t=0$ and $M_{0,i}=\sum_yy^i=0$ for $0\le t,i\le e$ (note $e\le p-2$). Now let $1\le t,i\le e$ and $n=t+i\le p-2$. For $c\in C$ the map $f-c\,\id$ is a permutation, so
+\[0=\sum_{(x,y)\in\G}(y-cx)^n=\sum_{s=0}^n\binom ns(-c)^sM_{s,n-s}=\sum_{s=1}^{n-1}b_sc^s,\qquad b_s=\binom ns(-1)^sM_{s,n-s},\]
+because $M_{0,n}=M_{n,0}=0$. Using $c^e=1$, the polynomial $\sum_{r=0}^{e-1}\big(\sum_{s\equiv r\ (e)}b_s\big)c^r$ of degree less than $e$ vanishes at the $e$ elements of $C$, so $\sum_{s\equiv r\ (e),\ 1\le s\le n-1}b_s=0$ for every residue $r$. The only $s\in[1,n-1]$ with $s\equiv t\pmod e$ is $s=t$: indeed $t+e\le n-1=t+i-1$ would need $i\ge e+1$, and $t-e\ge1$ is impossible. Hence $b_t=0$, and $\binom nt\not\equiv0\pmod p$ because $n<p$. So $M_{t,i}=0$.
+\end{proof}
+
+If one only uses that $e+2$ directions are not determined, one gets $M_{t,i}=0$ for $t+i\le e+1$; this is the triangle used in~\cite{BG09}. The square comes from the fact that the non-determined directions are the roots of $c^{e+1}-c$.
+
+\subsection{Spaces of polynomials on point sets}
+Let $F$ be a field. For integers $a,b$ let $\Pol_{a,b}\subset F[x,y]$ be the space of polynomials of degree at most $a$ in $x$ and at most $b$ in $y$ (zero if $a<0$ or $b<0$); a polynomial has \emph{bidegree} $(a,b)$ if these are its exact degrees. For a finite $S\subset F^2$ let
+\[I_{a,b}(S)=\{Q\in\Pol_{a,b}:Q|_S=0\},\qquad h_S(a,b)=(a+1)(b+1)-\dim I_{a,b}(S)\quad(a,b\ge0),\]
+so $h_S(a,b)$ is the dimension of the space of functions on $S$ induced by $\Pol_{a,b}$, and $h_S(a,b)\le|S|$. Put $h_S(-1,b)=0$. For $Q\in F[x,y]$ let $Z(Q)$ be its zero set in $F^2$. In \S\S\ref{sec:prelim}--\ref{sec:four} we take $F=\F_p$ and write $h=h_\G$, $I_{a,b}=I_{a,b}(\G)$.
+
+\begin{lemma}\label{lem:dual}
+Let $k\ge3$ and $0\le a,b\le e$. Then $h(a,b)+h(e-a,e-b)\le p$.
+\end{lemma}
+\begin{proof}
+On the space $\F_p^{\G}$ of functions on $\G$ the bilinear form $\langle g,g'\rangle=\sum_{P\in\G}g(P)g'(P)$ is non-degenerate. For $t\le a$, $s\le b$, $t'\le e-a$, $s'\le e-b$ we get $\langle x^ty^s,x^{t'}y^{s'}\rangle=M_{t+t',s+s'}=0$ by Lemma~\ref{lem:square}. So the two spaces of functions induced by $\Pol_{a,b}$ and $\Pol_{e-a,e-b}$ are orthogonal, and their dimensions add up to at most $p$.
+\end{proof}
+
+\begin{lemma}\label{lem:inc}
+Let $S\subset F^2$ be a finite set whose points have distinct $x$-coordinates, let $\beta\ge0$, and put $c(i)=h_S(i,\beta)-h_S(i-1,\beta)$ for $i\ge0$. Let $K=F(x)$.
+\begin{enumerate}
+\item[(a)] $c(i)=\beta+1-r_i$, where $r_i$ is the dimension of the $K$-subspace of $K[y]$ spanned by $I_{i,\beta}(S)$.
+\item[(b)] $c(i+1)\le c(i)$ for all $i\ge0$.
+\item[(c)] If $c(i)=0$, then $h_S(i-1,\beta)=|S|$. Hence $c(i)\ge1$ whenever $h_S(i-1,\beta)<|S|$.
+\item[(d)] If the points of $S$ also have distinct $y$-coordinates, then $c(0)=h_S(0,\beta)=\min(|S|,\beta+1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $Y=F[y]_{\le\beta}$ be the space of polynomials in $y$ of degree at most $\beta$, and let $\mathcal F_i$ be the space of functions on $S$ induced by $\Pol_{i,\beta}$ ($\mathcal F_{-1}=0$). Then $\mathcal F_i=\mathcal F_{i-1}+x^iY|_S$, so $c(i)=\beta+1-\dim K_i$ with
+\[K_i=\{g\in Y:(x^ig)|_S\in\mathcal F_{i-1}\}=\{\lc_i(Q):Q\in I_{i,\beta}(S)\},\]
+where $\lc_i(Q)\in Y$ is the coefficient of $x^i$ in $Q$. If $Q\in I_{i,\beta}(S)$ then $xQ\in I_{i+1,\beta}(S)$ and $\lc_{i+1}(xQ)=\lc_i(Q)$; so $K_i\subseteq K_{i+1}$, which is (b).
+
+(a) We show $\dim_FK_i=r_i$. If $Q_1,\dots,Q_r\in I_{i,\beta}(S)$ have $F$-independent $\lc_i(Q_j)$, they are $K$-independent: in a relation $\sum_ju_j(x)Q_j=0$ with polynomials $u_j$, not all zero, of maximal degree $d$, the coefficient of $x^{d+i}$ is a non-trivial $F$-linear relation among the $\lc_i(Q_j)$. So $\dim K_i\le r_i$. Conversely, among all $K$-independent $r_i$-tuples $(Q_j)$ in $I_{i,\beta}(S)$ choose one with $\sum_j\deg_xQ_j$ minimal, and put $d_j=\deg_xQ_j$. The polynomials $x^{i-d_j}Q_j\in I_{i,\beta}(S)$ have $F$-independent $\lc_i$: otherwise $\sum_j\lambda_jx^{i-d_j}Q_j$ has $x$-degree less than $i$ for some $\lambda\ne0$; choosing $j_0$ with $\lambda_{j_0}\ne0$ and $d_{j_0}$ maximal, the polynomial $\sum_j\lambda_jx^{d_{j_0}-d_j}Q_j$ (terms with $\lambda_j\neq0$ only) lies in $I_{i,\beta}(S)$, has $x$-degree less than $d_{j_0}$, and may replace $Q_{j_0}$, contradicting minimality. So $\dim K_i\ge r_i$.
+
+(c) If $c(i)=0$ then $\mathcal F_i=\mathcal F_{i-1}$, hence $x^{i+1}Y|_S=x\cdot(x^iY)|_S\subseteq x\mathcal F_{i-1}\subseteq\mathcal F_i=\mathcal F_{i-1}$, and inductively $\mathcal F_j=\mathcal F_{i-1}$ for all $j\ge i-1$. The union of the $\mathcal F_j$ contains all polynomials in $x$, hence all functions on $S$, since the $x$-coordinates are distinct. So $h_S(i-1,\beta)=|S|$.
+
+(d) The functions $1,y,\dots,y^\beta$ on $|S|$ points with distinct $y$-coordinates span a space of dimension $\min(|S|,\beta+1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:res}
+Let $G,H\in F[x,y]$ be coprime, of degrees at most $a_1,a_2$ in $x$ and at most $b_1,b_2$ in $y$. If $S\subseteq Z(G)\cap Z(H)$ is a set of points with distinct $x$-coordinates, then $|S|\le a_1b_2+a_2b_1$.
+\end{lemma}
+\begin{proof}
+We may assume that $G$ and $H$ have positive degree in $y$ (if, say, $G\in F[x]$, then $|S|\le\deg G\le a_1$, and $b_2\ge1$ unless $H\in F[x]$, in which case $S=\emptyset$ by coprimality). By Gauss's lemma $G$ and $H$ are coprime in $F(x)[y]$, so their resultant $\Res_y(G,H)\in F[x]$ with respect to $y$ is non-zero. It is a determinant with $\deg_yH\le b_2$ rows of coefficients of $G$ and $\deg_yG\le b_1$ rows of coefficients of $H$, so its degree is at most $a_1b_2+a_2b_1$; and it lies in the ideal $(G,H)$, so it vanishes at the $x$-coordinate of every point of $S$.
+\end{proof}
+
+\subsection{Character sums}
+Multiplicative characters $\chi$ of $\F_p$ are extended by $\chi(0)=0$. We use Weil's bound in two forms. The first is the following statement (it is quoted in the literature as~\cite[Theorem~5.41]{LN97}; we derive it from Theorem~\ref{thm:weil} below): \emph{if $\chi$ has order $m>1$ and $F\in\F_p[t]$ is not of the form $c\,G^m$ with $c\in\F_p$, $G\in\F_p[t]$, and $F$ has $d$ distinct roots in $\Fb$, then $|\sum_{t\in\F_p}\chi(F(t))|\le(d-1)\sqrt p$.} We use it as follows.
+
+\begin{lemma}\label{lem:W}
+Let $\chi$ be a multiplicative character of $\F_p$ of order $m>1$, and let $R\in\F_p(t)$ be a rational function with a zero or a pole in $\Fb$ whose order is not divisible by $m$. Let $\mathcal Z\subset\Fb$ be a finite set containing all zeros and poles of $R$ in $\Fb$, and $Z=\mathcal Z\cap\F_p$. Then
+\[\Big|\sum_{t\in\F_p\setminus Z}\chi(R(t))\Big|\le(|\mathcal Z|-1)\sqrt p .\]
+\end{lemma}
+\begin{proof}
+Write $R=A/B$ with coprime $A,B\in\F_p[t]$ and put $F=AB^{m-1}$. A root of $A$ of multiplicity $\mu$ is a root of $F$ of multiplicity $\mu$, a root of $B$ of multiplicity $\mu$ is a root of $F$ of multiplicity $(m-1)\mu\equiv-\mu\pmod m$; so $F$ is not of the form $cG^m$. Let $d$ be the number of distinct roots of $AB$ and $d_0$ the number of those in $\F_p$. For $t\in\F_p$ with $A(t)B(t)\ne0$ we have $\chi(F(t))=\chi(R(t))$, and $\chi(F(t))=0$ otherwise. So $\sum_{t\in\F_p}\chi(F(t))$ differs from the sum in the lemma by $|Z|-d_0\le|\mathcal Z|-d$ terms of absolute value $1$, and the sum in the lemma is at most $(d-1)\sqrt p+|\mathcal Z|-d\le(|\mathcal Z|-1)\sqrt p$ in absolute value.
+\end{proof}
+
+The second form is for curves. Let $X$ be a non-singular projective absolutely irreducible curve of genus $g$ over $\F_p$, with function field $\F_p(X)$.
+
+\begin{theorem}[Weil; see Perel'muter~{\cite[Theorem~1]{Pe69}}]\label{thm:weil}
+Let $\chi$ be a multiplicative character of $\F_p$ of order $m>1$ and let $\psi\in\F_p(X)$ be a function which is not an $m$-th power in $\Fb(X)$. Let $s$ be the number of points of $X(\Fb)$ at which $\psi$ has a zero or a pole. Then
+\[\Big|\sum_{Q}\chi(\psi(Q))\Big|\le(2g-2+s)\sqrt p,\]
+the sum being over the points $Q\in X(\F_p)$ which are neither zeros nor poles of $\psi$. Moreover $|X(\F_p)|\le p+1+2g\sqrt p$.
+\end{theorem}
+
+This is the case of~\cite[Theorem~1]{Pe69} with trivial additive part (in the notation there: $\varphi$ constant, so $r=0$ and $\deg(\varphi)_\infty=0$; terms at zeros and poles of $\psi$ are zero by the convention $\chi(0)=\chi(\infty)=0$ made there). The last statement is the Hasse--Weil bound~\cite[Theorem~5.2.3]{St09}.
+
+The first form is the case $X=\mathbb P^1$, $g=0$ of Theorem~\ref{thm:weil}: a non-constant polynomial $F$ with $d$ distinct roots has $s=d+1$ zeros and poles on the projective line, and the points of $\mathbb P^1(\F_p)$ which are neither zeros nor poles of $F$ are the $t\in\F_p$ with $F(t)\ne0$. If $F=H^m$ with $H\in\Fb(t)$, then $H$ is a polynomial and $F=cG^m$, where $c\in\F_p$ is the leading coefficient of $F$ and $G$ is the monic polynomial whose roots are those of $F$ with the multiplicities divided by $m$; $G$ is invariant under the Frobenius map, so $G\in\F_p[t]$. So Lemma~\ref{lem:W} depends only on~\cite{Pe69}.
+
+For a character $\omega$ of order exactly $k$ and $u\in\F_p^*$ we have
+\begin{equation}\label{eq:ind}
+\mathbf 1_C(u)=\frac1k\sum_{i=0}^{k-1}\omega^i(u),
+\end{equation}
+where $\omega^0(u)=1$.
+
+\section{Lines and hyperbolas}\label{sec:LH}
+
+In this section $k\ge2$.
+
+\begin{lemma}\label{lem:L}
+Let $L$ be a line with $\G\not\subseteq L$. Then $|\G\cap L|<2k^2\sqrt p+4k^2$.
+\end{lemma}
+\begin{proof}
+Let $\lambda$ be the slope of $L$. If $\lambda\in\cD$ then $|\G\cap L|=1$ by~\eqref{P}; so let $\lambda\notin\cD$. Put $J=\G\setminus L$, $j=|J|\ge1$ and $L_0=L\setminus\G$; then $|L_0|=p-|\G\cap L|=j$.
+
+For $P\in J$ and $c\in\cD$ let $\pi_c(P)$ be the point in which the line through $P$ of slope $c$ meets $L$. By~\eqref{P} the only point of $\G$ on that line is $P\notin L$, so $\pi_c(P)\in L_0$. Put $V_P=\{\pi_c(P):c\in\cD\}\subseteq L_0$; then $|V_P|=e+2$. Conversely, let $b\in L_0$ and $c\in\cD$. The line through $b$ of slope $c$ contains exactly one point $P$ of $\G$; $P\ne b$, and $P\notin L$ because that line meets $L$ only in $b$. So $P\in J$ and $b=\pi_c(P)$, and different $c$ give different $P$. Hence every $b\in L_0$ lies in exactly $e+2$ of the sets $V_P$, and counting triples $(b,P,P')$ with $b\in V_P\cap V_{P'}$, $P\ne P'$, gives
+\begin{equation}\label{eq:L1}
+\sum_{P\ne P'}|V_P\cap V_{P'}|=j(e+2)(e+1),
+\end{equation}
+the sum being over ordered pairs of distinct points of $J$. In particular $j\ge2$.
+
+We bound the intersections. Let $\bar L=L\cup\{\infty_L\}$ be the projective line. The map $\tau_P\colon\F_p\cup\{\infty\}\to\bar L$, $c\mapsto\pi_c(P)$, $\lambda\mapsto\infty_L$, is a projectivity (the perspectivity from the pencil of lines through $P$ onto $L$). For $P\ne P'$ in $J$ let $\sigma=\tau_{P'}^{-1}\tau_P\in\PGL(2,p)$; then $\sigma(\lambda)=\lambda$ and
+\[|V_P\cap V_{P'}|=\#\{c\in\cD:\sigma(c)\in\cD\}\le N_\sigma+4,\qquad N_\sigma=\#\{c\in C:\sigma(c)\in C\}.\]
+Also $\sigma\ne\id$: if $\pi_c(P)=\pi_c(P')$ then $P$ and $P'$ lie on a common line of slope $c$, which happens for one $c$ only. We distinguish three cases.
+
+(i) $\sigma(z)=az$. Since $\sigma$ fixes $\lambda\notin\{0,\infty\}$, this gives $a=1$, which is excluded.
+
+(ii) $\sigma(z)=a/z$ (this can occur, for instance when $k$ is even and $\lambda^2\in C$, and then $V_P=V_{P'}$ is possible). Since $\sigma$ fixes $\lambda$, $a=\lambda^2$; so $\sigma$ does not depend on $P,P'$, and $\tau_{P'}=\tau_P\sigma^{-1}$ determines $P'$ (as the common point of the lines of slope $c$ through $\tau_{P'}(c)$). So for each $P$ there is at most one such $P'$. Here we use the trivial bound $|V_P\cap V_{P'}|\le e+2$.
+
+(iii) $\sigma(z)=(a_1z+a_2)/(a_3z+a_4)$ with $a_1a_4-a_2a_3\ne0$, not of the form (i) or (ii). Then $a_1a_2\ne0$ or $a_3a_4\ne0$: otherwise ($a_1=0$ or $a_2=0$) and ($a_3=0$ or $a_4=0$), and $a_1=a_3=0$ or $a_2=a_4=0$ contradict $a_1a_4-a_2a_3\ne0$, while $a_2=a_3=0$ is (i) and $a_1=a_4=0$ is (ii). Let $R(t)=\sigma(t^k)=(a_1t^k+a_2)/(a_3t^k+a_4)$; numerator and denominator are coprime. If $a_1a_2\ne0$ the numerator has $k$ simple roots in $\Fb$ (as $p\nmid k$), if $a_3a_4\ne0$ the denominator has; so $R$ has a simple zero or a simple pole. Let $\mathcal Z$ consist of $0$ and the roots of $(a_1t^k+a_2)(a_3t^k+a_4)$, $|\mathcal Z|\le2k+1$, and $Z=\mathcal Z\cap\F_p$. Each $c\in C$ is $t^k$ for exactly $k$ values $t\in\F_p^*$, and if $\sigma(t^k)\in C$ then $t\notin\mathcal Z$. By~\eqref{eq:ind} and Lemma~\ref{lem:W},
+\[kN_\sigma=\sum_{t\in\F_p\setminus Z}\mathbf 1_C(R(t))\le\frac1k\big((p-1)+(k-1)\cdot2k\sqrt p\big),\qquad\text{so } N_\sigma<\frac ek+2\sqrt p.\]
+
+Put $I_0=\frac ek+2\sqrt p+4$. For a fixed $P$, at most one $P'$ is as in (ii) and contributes at most $e+2$ to~\eqref{eq:L1}; every other $P'$ contributes at most $\min(e+2,I_0)$. So~\eqref{eq:L1} gives $j(e+2)(e+1)\le j\big((e+2)+(j-2)I_0\big)$, that is $e(e+2)\le(j-2)I_0$. With $I_0=(e+2k\sqrt p+4k)/k$,
+\[|\G\cap L|=p-j\le ke-1-\frac{ke(e+2)}{e+2k\sqrt p+4k}=\frac{ke(2k\sqrt p+4k-2)}{e+2k\sqrt p+4k}-1<2k^2\sqrt p+4k^2.\qedhere\]
+\end{proof}
+
+\begin{remark}\label{rem:megyesi}
+Lemma~\ref{lem:L} uses that $0$ and $\infty$ are among the non-determined directions. For the two-line examples of Megyesi type (see~\cite{DB14}) the non-determined directions other than $\infty$ form a coset of a subgroup of $\F_p^*$, and both lines contain many points.
+\end{remark}
+
+By a \emph{hyperbola} we mean a curve $(x-x_0)(y-y_0)=D$ with $D\ne0$. A polynomial of bidegree $(1,1)$ without a factor in $\F_p[x]$ or $\F_p[y]$ defines a line of slope $\ne0,\infty$ or a hyperbola, and is absolutely irreducible.
+
+\begin{lemma}\label{lem:H}
+Let $H$ be a hyperbola. Then $|\G\cap H|<(4k^2+4k)\sqrt p$.
+\end{lemma}
+\begin{proof}
+If $\sqrt p\le4k^2+4k$ the bound is at least $p$, and $|H|=p-1$. So let $\sqrt p>4k^2+4k\ge24$. After a translation $H=\{xy=D\}$; its points are $Q_u=(D/u,u)$, $u\in\F_p^*$. Let $U=\{u:Q_u\in\G\}$, $n=|U|=|\G\cap H|$ and $U^c=\F_p^*\setminus U$. For distinct $u,v\in\F_p^*$,
+\begin{equation}\label{eq:hypslope}
+\mathrm{slope}(Q_u,Q_v)=\frac{u-v}{D/u-D/v}=-\frac{uv}D .
+\end{equation}
+Let $J'=\G\setminus(H\cup\{(0,0)\})$ and $j'=|J'|$; then $j'\ge p-n-1=|U^c|$. If $j'=0$, then $U=\F_p^*$, and for $c\in C$ with $-Dc\ne1$ (note $|C|\ge2$) the points $Q_1,Q_{-Dc}\in\G$ span a line of slope $c$ by~\eqref{eq:hypslope}, contradicting~\eqref{P}. So $j'\ge1$.
+
+For $P=(b,a)\in J'$ (so $ab\ne D$, $(a,b)\ne(0,0)$) and $u\in\F_p^*$,
+\[\mathrm{slope}(P,Q_u)=R_P(u):=\frac{u(u-a)}{D-bu},\]
+and we put $W_P=\{u\in\F_p^*:R_P(u)\in C\}$. If $u\in W_P$, the line $PQ_u$ has slope in $C$ and contains $P\in\G$, so $Q_u\notin\G$; thus $W_P\subseteq U^c$.
+
+\emph{Size of $W_P$.} The numerator and the denominator of $R_P$ are coprime, since $ab\ne D$. If $a\ne0$, $R_P$ has a simple zero at $u=a$; if $a=0$, then $b\ne0$ and $R_P=u^2/(D-bu)$ has a simple pole at $D/b$. With $\mathcal Z=\{0,a,D/b\}$ (omit $D/b$ if $b=0$), $W_P=\{u\in\F_p\setminus\mathcal Z:R_P(u)\in C\}$, and~\eqref{eq:ind} and Lemma~\ref{lem:W} give
+\begin{equation}\label{eq:w}
+w_0:=\frac{p-3}k-2\sqrt p\le|W_P|\le\frac{p-1}k+2\sqrt p<w_1:=\frac{p+1}k+2\sqrt p .
+\end{equation}
+
+\emph{Intersections.} Let $P=(b,a)\ne P'=(b',a')$ in $J'$; then $a\ne a'$ and $b\ne b'$. Let $\omega$ be a character of order $k$, and for $0\le i,i'<k$ let $\Phi_{i,i'}=R_P^{\,i}R_{P'}^{\,i'}$. With $\mathcal Z=\{0,a,a',D/b,D/b'\}$, $|\mathcal Z|\le5$,
+\begin{equation}\label{eq:ww}
+|W_P\cap W_{P'}|=\frac1{k^2}\sum_{i,i'=0}^{k-1}\ \sum_{u\in\F_p\setminus\mathcal Z}\omega(\Phi_{i,i'}(u)).
+\end{equation}
+Call the pair $(P,P')$ \emph{bad} if $\Phi_{i,i'}$ has all its zeros and poles in $\Fb$ of order divisible by $k$ for some $(i,i')\ne(0,0)$. We claim that $(P,P')$ is bad only in the following cases:
+\begin{itemize}
+\item[(A)] $ab'=a'b=D$ (then $k$ is even and $i=i'=k/2$);
+\item[(B)] $a=0$, $b'=0$, $a'b=D$ (then $3\mid k$ and $i=i'$);
+\item[(C)] $a'=0$, $b=0$, $ab'=D$ (then $3\mid k$ and $i=i'$).
+\end{itemize}
+To see this, note that $\Phi_{i,i'}=u^{i+i'}(u-a)^i(u-a')^{i'}(D-bu)^{-i}(D-b'u)^{-i'}$, that $a\ne a'$, $D/b\ne D/b'$, $a\ne D/b$, $a'\ne D/b'$, $D/b\neq0\neq D/b'$, and that at most one of $a,a'$ is $0$.
+
+Suppose first $a,a'\ne0$. The order of $\Phi_{i,i'}$ at $u=a$ is $i$ if $ab'\ne D$ and $i-i'$ if $ab'=D$; at $u=a'$ it is $i'$ if $a'b\ne D$ and $i'-i$ if $a'b=D$; at $u=0$ it is $i+i'$. If $ab'\ne D$ we get $i\equiv0$ and then, from the point $a'$, $i'\equiv0\pmod k$; similarly if $a'b\ne D$. So $ab'=a'b=D$, $i\equiv i'$, $2i\equiv0$: case (A).
+
+Suppose $a=0$; then $b\ne0$, $a'\ne0$. The order at $0$ is $2i+i'$; at $D/b$ it is $-i$ if $a'\ne D/b$, which gives $i\equiv0$ and then $i'\equiv0$ from the point $a'$ (where the order is then $i'$). So $a'b=D$, and the order at $a'$ is $i'-i$, so $i\equiv i'$ and $3i\equiv0$. If $b'\ne0$, the point $D/b'$ is different from $0,a',D/b$ and the order there is $-i'$, so $i'\equiv0$. Hence $b'=0$: case (B). The case $a'=0$ is symmetric and gives (C).
+
+In each of (A), (B), (C) the point $P'$ is determined by $P$, and for a given $P$ at most one of the cases can occur ((A) needs $ab\ne0$, (B) needs $a=0$, (C) needs $b=0$). So every $P\in J'$ is in a bad pair with at most one $P'$. If $(P,P')$ is not bad, Lemma~\ref{lem:W} (with $m=k$ and the character $\omega$) bounds the inner sum in~\eqref{eq:ww} by $4\sqrt p$ for each $(i,i')\ne(0,0)$, so
+\begin{equation}\label{eq:I1}
+|W_P\cap W_{P'}|\le\frac{p-1}{k^2}+\frac{k^2-1}{k^2}\,4\sqrt p<I_1:=\frac p{k^2}+4\sqrt p .
+\end{equation}
+
+\emph{Counting.} For $u\in U^c$ let $d_u=\#\{P\in J':u\in W_P\}$. By~\eqref{eq:w}, $\sum_ud_u=\sum_P|W_P|\ge j'w_0$, and $w_0>0$. Further $\sum_ud_u^2=\sum_{P,P'\in J'}|W_P\cap W_{P'}|$; for fixed $P$ the term $P'=P$ is at most $w_1$, the bad partner of $P$ (if any) contributes at most $w_1$, and the remaining $P'$ contribute at most $I_1$ each. As $\sqrt p>4k^2+4k$ implies $I_1\le w_1$, we get $\sum_ud_u^2\le j'\big(2w_1+(j'-2)I_1\big)$ (also if $j'=1$). By the Cauchy--Schwarz inequality and $|U^c|\le j'$,
+\[(j'w_0)^2\le|U^c|\sum_ud_u^2\le j'^2\big(2w_1+(j'-2)I_1\big),\qquad\text{hence}\qquad j'\ge2+\frac{w_0^2-2w_1}{I_1}.\]
+Therefore $n\le p-j'\le\big((p-2)I_1-w_0^2+2w_1\big)/I_1$. Here $(p-2)I_1<\frac{p^2}{k^2}+4p\sqrt p$, $w_0^2>\frac{p^2-6p}{k^2}-\frac{4p\sqrt p}k+4p$ and $2w_1=\frac{2p+2}k+4\sqrt p$, so the numerator is less than
+\[4p\sqrt p\Big(1+\frac1k\Big)+p\Big(\frac6{k^2}+\frac2k-4\Big)+\frac2k+4\sqrt p<4p\sqrt p\Big(1+\frac1k\Big),\]
+because $\frac6{k^2}+\frac2k-4\le-\frac32$ for $k\ge2$ and $\frac2k+4\sqrt p<\frac32p$. With $I_1>p/k^2$ we get $n<(4k^2+4k)\sqrt p$.
+\end{proof}
+
+\section{Other curves}\label{sec:X}
+
+Again $k\ge2$.
+
+\begin{lemma}\label{lem:X}
+Let $\Psi\in\F_p[x,y]$ be absolutely irreducible of bidegree $(\alpha,\beta)$ with $\alpha,\beta\ge1$, $(\alpha,\beta)\ne(1,1)$ and $\max(\alpha,\beta)<p$. Then
+\[|\G\cap Z(\Psi)|\le(k-1)^2\big(2\alpha\beta\sqrt p+\alpha+\beta\big)+(k-1)\sqrt{2N}+2\alpha\beta+2,\qquad N:=p+1+2(\alpha-1)(\beta-1)\sqrt p .\]
+\end{lemma}
+\begin{proof}
+By the symmetry $(x,y)\mapsto(y,x)$ of~\eqref{P} we may assume $\alpha\ge2$. Let $\mathsf F$ be the function field of the curve $\Psi=0$, i.e.\ the field of fractions of $\F_p[x,y]/(\Psi)$; since $\Psi$ is absolutely irreducible, $\F_p$ is algebraically closed in $\mathsf F$, and $\mathsf F=\F_p(X)$ for a non-singular projective absolutely irreducible curve $X$ over $\F_p$, whose points over $\Fb$ are the places of $\Fb\mathsf F$. We have $[\mathsf F:\F_p(y)]=\alpha$ and $[\mathsf F:\F_p(x)]=\beta$, so for $x_0,y_0\in\Fb$ the function $y-y_0$ has at most $\alpha$ distinct zeros on $X$ and $x-x_0$ has at most $\beta$; likewise $y$ has at most $\alpha$ poles and $x$ at most $\beta$. By Castelnuovo's inequality~\cite[Theorem~3.11.3]{St09} applied to the subfields $\F_p(x)$, $\F_p(y)$, the genus $g$ of $X$ satisfies $g\le(\alpha-1)(\beta-1)$. We also use the following standard fact: if $R=(x_0,y_0)\in\Fb^2$ is a point of $Z(\Psi)$ with $\frac{\partial\Psi}{\partial x}(R)\ne0$, then there is exactly one point of $X(\Fb)$ at which $(x,y)$ takes the value $R$ (we denote it by $R$ again), $y-y_0$ has a simple zero there, and if $R\in\F_p^2$ this point is in $X(\F_p)$.
+
+\emph{Good points.} Write $\Psi=\sum_{i=0}^\alpha a_i(y)x^i$ and let $\Delta(y)\in\F_p[y]$ be the discriminant of $\Psi$ as a polynomial in $x$. Since $\Psi$ is irreducible in $\Fb(y)[x]$ and $\alpha<p$, it is separable in $x$ and $\Delta\ne0$; $\deg\Delta\le(2\alpha-2)\beta$ and $\deg a_\alpha\le\beta$. Let $A=\G\cap Z(\Psi)$ and
+\[A'=\{P=(x_P,y_P)\in A:\ a_\alpha(y_P)\Delta(y_P)\ne0\}.\]
+The points of $\G$ have distinct $y$-coordinates, so $|A\setminus A'|\le(2\alpha-1)\beta\le2\alpha\beta$. For $P\in A'$ the polynomial $\Psi(x,y_P)$ has degree $\alpha\ge2$ and $\alpha$ simple roots $x_P=x_1,x_2,\dots,x_\alpha\in\Fb$; we fix one of them other than $x_P$ and call it $x^*_P$. By the fact above, $P$ and $R_P:=(x^*_P,y_P)$ each correspond to a single point of $X(\Fb)$ at which $y-y_P$ has a simple zero, and the point $Q_P\in X(\F_p)$ corresponding to $P$ is rational.
+
+\emph{The functions $g_{P,P'}$.} For $P\ne P'$ in $A'$ let
+\[g_{P,P'}=\frac{(y-y_P)(x-x_{P'})}{(x-x_P)(y-y_{P'})}\in\mathsf F .\]
+We claim: \emph{if $x_{P'}\ne x^*_P$, then $g_{P,P'}$ has a simple zero at $R_P$; in particular it is not an $m$-th power in $\Fb(X)$ for any $m\ge2$.} Indeed, at $R_P$ the function $y-y_P$ has a simple zero, while $x-x_P$, $x-x_{P'}$ and $y-y_{P'}$ take the non-zero values $x^*_P-x_P$, $x^*_P-x_{P'}$ and $y_P-y_{P'}$. Since the points of $\G$ have distinct $x$-coordinates, for each $P$ there is at most one $P'\in A'$ with $x_{P'}=x^*_P$. Call a pair $(P,P')$ \emph{good} if $g_{P,P'}$ is not an $m$-th power in $\Fb(X)$ for any $m\ge2$; as $g_{P',P}=1/g_{P,P'}$, this is symmetric, and every $P$ is in a pair which is not good with at most one $P'$.
+
+\emph{A matrix.} Let $\mathcal Q$ be the set of points $Q\in X(\F_p)$ at which neither $x$ nor $y$ has a pole; $|\mathcal Q|\le|X(\F_p)|\le p+1+2g\sqrt p\le N$. Fix a non-trivial character $\chi$ with $\chi^k=1$ and let $M$ be the matrix with rows indexed by $A'$ and columns by $\mathcal Q$,
+\[M[P,Q]=\chi\big(y(Q)-y_P\big)\,\overline{\chi}\big(x(Q)-x_P\big).\]
+For $P\ne P'$ in $A'$ we have $M[P,Q_{P'}]=\chi(\mathrm{slope}(P,P'))$, and $M[P,Q_P]=0$. The entry $(MM^*)[P,P]$ is at most $|\mathcal Q|\le N$. For $P\ne P'$,
+\[(MM^*)[P,P']=\sum_Q\chi\big(g_{P,P'}(Q)\big),\]
+the sum being over those $Q\in\mathcal Q$ at which none of $x-x_P$, $x-x_{P'}$, $y-y_P$, $y-y_{P'}$ vanishes. Let $\mathcal T$ be the set of zeros in $X(\Fb)$ of these four functions, $|\mathcal T|\le2\alpha+2\beta$. All zeros and poles of $g_{P,P'}$ lie in $\mathcal T$: at a pole of $x$ the quotient $(x-x_{P'})/(x-x_P)$ takes the value $1$, and similarly for $y$. Let $s$ be the number of zeros and poles of $g_{P,P'}$. If $(P,P')$ is good, Theorem~\ref{thm:weil} bounds the sum of $\chi(g_{P,P'}(Q))$ over all $Q\in X(\F_p)$ outside the zeros and poles by $(2g-2+s)\sqrt p$. This sum has at most $(|\mathcal T|-s)+(\alpha+\beta)$ terms more than the one above (points of $\mathcal T$ that are not zeros or poles, and poles of $x$ or $y$). Hence, for good pairs,
+\[\big|(MM^*)[P,P']\big|\le(2g-2+2\alpha+2\beta)\sqrt p+\alpha+\beta\le c_2:=2\alpha\beta\sqrt p+\alpha+\beta,\]
+using $2g-2+2\alpha+2\beta\le2\alpha\beta$. For pairs that are not good we use the bound $|\mathcal Q|\le N$. The spectral norm of the Hermitian matrix $MM^*$ is at most its largest absolute row sum, so with $n'=|A'|$
+\[\|M\|^2=\|MM^*\|\le2N+n'c_2 .\]
+
+\emph{Conclusion.} By~\eqref{P}, no two points of $A'$ span a line with slope in $C$; slopes between points of $\G$ are not $0$ or $\infty$. By~\eqref{eq:ind}, summing over ordered pairs of distinct points of $A'$,
+\[0=\sum_{P\ne P'}\mathbf 1_C(\mathrm{slope}(P,P'))=\frac1k\Big(n'(n'-1)+\sum_{\chi\ne1,\ \chi^k=1}\ \sum_{P\ne P'}\chi(\mathrm{slope}(P,P'))\Big).\]
+For each $\chi$ the inner sum equals $\mathbf u^{\mathsf T}M\mathbf v$, where $\mathbf u$ is the all-one vector on $A'$ and $\mathbf v$ is the indicator vector of $\{Q_P:P\in A'\}\subseteq\mathcal Q$; so its absolute value is at most $\|\mathbf u\|\,\|M\|\,\|\mathbf v\|=n'\|M\|$. Hence $n'(n'-1)\le(k-1)n'\max_\chi\|M\|$ and
+\[(n'-1)^2\le(k-1)^2(2N+n'c_2).\]
+With $\kappa=(k-1)^2$ this reads $n'^2-(2+\kappa c_2)n'+1-2\kappa N\le0$, so
+\[n'\le1+\frac{\kappa c_2}2+\sqrt{\Big(1+\frac{\kappa c_2}2\Big)^2+2\kappa N}\le2+\kappa c_2+\sqrt{2\kappa N}.\]
+Together with $|A|\le n'+2\alpha\beta$ this is the assertion.
+\end{proof}
+
+\begin{remark}
+For bidegree $(1,1)$ the functions $g_{P,P'}$ are constant on the curve when $P,P'$ lie on it, and the argument gives nothing; indeed a line can contain all of $\G$. Lemmas~\ref{lem:L} and~\ref{lem:H} take care of this case.
+\end{remark}
+
+\section{Structure}\label{sec:S}
+
+\subsection{A lemma on binary forms}
+\begin{lemma}\label{lem:binary}
+Let $K$ be a field, $\mathsf S=K[y,z]$ with graded pieces $\mathsf S_d$, and let $V\subseteq\mathsf S_d$ be a subspace of dimension $v\ge1$. Then $\dim(\mathsf S_1V)\ge v+1$, and if equality holds then $V=\Theta\cdot\mathsf S_{v-1}$ for some $\Theta\in\mathsf S_{d-v+1}$.
+\end{lemma}
+\begin{proof}
+Induction on $d$; for $d=0$, $V=K=1\cdot\mathsf S_0$ and $\mathsf S_1V=\mathsf S_1$. Let $d\ge1$. The kernel of the map $V\oplus V\to\mathsf S_{d+1}$, $(A,B)\mapsto yA-zB$, whose image is $\mathsf S_1V$, is isomorphic to $V'=\{E\in\mathsf S_{d-1}:yE\in V,\ zE\in V\}$ via $E\mapsto(zE,yE)$. So $\dim\mathsf S_1V=2v-\dim V'$. If $V'\ne0$, then $\mathsf S_1V'\subseteq V$ and, by induction, $\dim V'+1\le\dim\mathsf S_1V'\le v$. So $\dim V'\le v-1$ in all cases, and $\dim\mathsf S_1V\ge v+1$. Suppose equality holds, i.e.\ $\dim V'=v-1$. If $v=1$, $V=K\Theta$ with $\Theta\in\mathsf S_d$. If $v\ge2$, then $V'\ne0$ and $\dim\mathsf S_1V'\ge v$, so $\mathsf S_1V'=V$ and $\dim\mathsf S_1V'=\dim V'+1$; by induction $V'=\Theta\mathsf S_{v-2}$ with $\Theta\in\mathsf S_{(d-1)-(v-1)+1}=\mathsf S_{d-v+1}$, and $V=\mathsf S_1V'=\Theta\mathsf S_{v-1}$.
+\end{proof}
+
+\subsection{The structure lemma}
+Let $F$ be a field, $K=F(x)$, and let $S\subset F^2$ be a finite set of points with distinct $x$-coordinates. Fix $a\ge0$. For $b\ge0$ let $W_b\subseteq K[y]_{\le b}$ be the $K$-span of $I_{a,b}(S)$, $r(b)=\dim_KW_b$ and
+\[\sigma(b)=b+1-r(b)=h_S(a,b)-h_S(a-1,b),\]
+the last equality being Lemma~\ref{lem:inc}(a).
+
+\begin{lemma}\label{lem:struct}
+\begin{enumerate}
+\item[(1)] If $I_{a,b}(S)\ne0$, then $\sigma(b+1)\le\sigma(b)$.
+\item[(2)] Suppose $I_{a,b}(S)\ne0$ and $\sigma(b+1)=\sigma(b)=:s$. Then there is $\Psi\in F[x,y]$, without non-constant factor in $F[x]$, of degree exactly $s$ in $y$ and of degree $\alpha\le a$ in $x$, such that, with $E=S\setminus Z(\Psi)$,
+\[I_{a,b}(S)=\Psi\cdot I_{a-\alpha,b-s}(E)\qquad\text{and}\qquad h_S(a,b)=|E|+\alpha(b+1-s)+s(a+1).\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Identify $K[y]_{\le b}$ with $\mathsf S_b$ by $Q\mapsto z^bQ(y/z)$; then $W_b+yW_b\subseteq K[y]_{\le b+1}$ corresponds to $\mathsf S_1V$, where $V\subseteq\mathsf S_b$ corresponds to $W_b$. Since $I_{a,b+1}(S)\supseteq I_{a,b}(S)+yI_{a,b}(S)$, we have $W_{b+1}\supseteq W_b+yW_b$.
+
+(1) By Lemma~\ref{lem:binary}, $r(b+1)\ge\dim(W_b+yW_b)\ge r(b)+1$.
+
+(2) Now $r(b+1)=r(b)+1$, so equality holds in Lemma~\ref{lem:binary} with $v=r(b)=b+1-s$: $V=\Theta\,\mathsf S_{b-s}$ with $\Theta\in\mathsf S_s$. Putting $z=1$ gives $W_b=\Psi_0\cdot K[y]_{\le b-s}$ with $\Psi_0=\Theta(y,1)$ of degree $s-\delta$, where $z^\delta$ is the exact power of $z$ dividing $\Theta$. If $\delta>0$, all elements of $W_b$ have degree at most $b-1$, so $b\ge1$, $I_{a,b}(S)=I_{a,b-1}(S)\ne0$ and $r(b)=r(b-1)$, contradicting (1) for $b-1$. So $\deg_y\Psi_0=s$. Let $\Psi\in F[x][y]$ be a $K^*$-multiple of $\Psi_0$ which is primitive over $F[x]$ (its coefficients in $F[x]$ have no common factor), and $\alpha=\deg_x\Psi$. Every $Q\in I_{a,b}(S)$ lies in $W_b$, so $Q=\Psi T$ with $T\in K[y]_{\le b-s}$; by Gauss's lemma $T\in F[x][y]$, and $\deg_xT=\deg_xQ-\alpha\le a-\alpha$. In particular $\alpha\le a$. A product $\Psi T$ vanishes on $S$ if and only if $T$ vanishes on $E$. Hence $I_{a,b}(S)=\Psi\cdot I_{a-\alpha,b-s}(E)$. The $K$-span of $I_{a-\alpha,b-s}(E)$ is $\Psi^{-1}W_b=K[y]_{\le b-s}$, of dimension $b-s+1$; so by Lemma~\ref{lem:inc}(a),(c), applied to $E$ with $\beta=b-s$ and $i=a-\alpha$, $h_E(a-\alpha,b-s)=h_E(a-\alpha-1,b-s)=|E|$. Therefore $\dim I_{a,b}(S)=(a-\alpha+1)(b-s+1)-|E|$ and
+\[h_S(a,b)=(a+1)(b+1)-(a-\alpha+1)(b-s+1)+|E|=|E|+\alpha(b+1-s)+s(a+1).\qedhere\]
+\end{proof}
+
+\subsection{More than half of the graph lies on a curve of low degree}
+\begin{proposition}\label{prop:S}
+Let $k\ge3$ and $e\ge4k(k-1)$. After exchanging the coordinates $x$ and $y$ if necessary, there is a polynomial $\Psi\in\F_p[x,y]$ without non-constant factor in $\F_p[x]$, of bidegree $(\alpha,s)$ with $\alpha,s\ge1$ and $\alpha+s\le k$, such that
+\[|\G\cap Z(\Psi)|\ \ge\ \frac{p+1}2+\alpha\Big(\frac e2-2k+2\Big)+s\,\frac e2 .\]
+\end{proposition}
+\begin{proof}
+Let $a=\lfloor e/2\rfloor$, $b=\lceil e/2\rceil$. By Lemma~\ref{lem:dual}, $h(a,b)+h(b,a)\le p$. Exchanging $x$ and $y$ exchanges $h(a,b)$ and $h(b,a)$, so we may assume
+\[h(a,b)\le T:=\frac{p-1}2=\frac{ke}2 .\]
+We apply Lemma~\ref{lem:struct} to $S=\G$ with this $a$. For $0\le b'\le b$, Lemma~\ref{lem:inc}(b) gives $h(a,b')=\sum_{i=0}^a c(i)\ge(a+1)\sigma(b')$, so $\sigma(b')\le T/(a+1)<k$ because $a+1>e/2$. If $b'\ge k-1$, then $h(a,b')\le T<k(a+1)\le(a+1)(b'+1)$, so $I_{a,b'}\ne0$. As $b-k\ge k-1$, Lemma~\ref{lem:struct}(1) shows that $\sigma$ is non-increasing on the $k+1$ integers $b-k,\dots,b$, with values in $\{0,\dots,k-1\}$. So there is $b'$ with $b-k\le b'\le b-1$ and $\sigma(b'+1)=\sigma(b')=:s$. Let $\Psi$, $\alpha$, $E$ be as in Lemma~\ref{lem:struct}(2):
+\begin{equation}\label{eq:S1}
+|E|+\alpha(b'+1-s)+s(a+1)=h(a,b')\le T .
+\end{equation}
+If $s=0$, then $\Psi$ is a constant, $E=\G$ and $h(a,b')=p>T$. If $\alpha=0$, then $\Psi\in\F_p[y]$ has at most $s$ roots, each horizontal line contains one point of $\G$, so $|E|\ge p-s$ and $h(a,b')\ge p-s+s(a+1)\ge p>T$. So $\alpha,s\ge1$. Next, $b'+1-s\ge b-2k+2\ge\frac e2-2k+2>0$ and $a+1\ge\frac{e+1}2$. If $\alpha+s\ge k+1$, then by~\eqref{eq:S1}
+\[\frac{ke}2\ge(k+1-s)\Big(\frac e2-2k+2\Big)+s\,\frac{e+1}2\ge\frac{(k+1)e}2-2k(k-1)+\frac12,\]
+i.e.\ $e\le4k(k-1)-1$, contrary to the assumption. So $\alpha+s\le k$. Finally, by~\eqref{eq:S1},
+\[|\G\cap Z(\Psi)|=p-|E|\ge p-T+\alpha(b'+1-s)+s(a+1)\ge\frac{p+1}2+\alpha\Big(\frac e2-2k+2\Big)+s\,\frac e2 .\qedhere\]
+\end{proof}
+
+Consequently at most $(k-\alpha-s)\frac e2+2\alpha(k-1)$ points of $\G$ lie outside $Z(\Psi)$; if $\alpha+s=k$ these are fewer than $2k^2$ points.
+
+\section{Proof of Theorem~\ref{thm:G}}
+
+Let $k\ge3$, $p>k^{10}$, and suppose that $f$ is not affine, i.e.\ $\G$ is not contained in a line. Then $\sqrt p>k^5$ and $e>4k(k-1)$. Let $\Psi$, of bidegree $(\alpha,s)$, be as in Proposition~\ref{prop:S} (after exchanging the coordinates if necessary; $\G$ still has property~\eqref{P} and is not contained in a line), and factor $\Psi$ into irreducible factors over $\F_p$. There is no factor in $\F_p[x]$.
+\begin{itemize}
+\item Factors in $\F_p[y]$: their zero sets consist of at most $s\le k$ horizontal lines, containing at most $k$ points of $\G$ in total.
+\item Factors $\Phi$ of bidegree $(\alpha_i,\beta_i)$, $\alpha_i,\beta_i\ge1$, which are not absolutely irreducible: let $\Phi_1$ be an irreducible factor of $\Phi$ over $\Fb$ with one coefficient equal to $1$. Its conjugates under the Frobenius map are irreducible factors of $\Phi$, pairwise non-associate, and their product has coefficients in $\F_p$ and divides $\Phi$; so $\Phi$ is a constant times this product, there are $r\ge2$ conjugates, and each has bidegree $(\alpha_i/r,\beta_i/r)$. A point of $\F_p^2$ on $Z(\Phi)$ is a zero of $\Phi_1$ and of a second conjugate. By Lemma~\ref{lem:res} (over $\Fb$), $|\G\cap Z(\Phi)|\le2\alpha_i\beta_i/r^2\le\alpha_i\beta_i/2$. Summing, these factors contain at most $\alpha s/2\le k^2/8$ points of $\G$.
+\item Absolutely irreducible factors $\Psi_1,\dots,\Psi_m$ of bidegrees $(\alpha_i,\beta_i)$ with $\alpha_i,\beta_i\ge1$: as $\sum\alpha_i\le\alpha$ and $\sum\beta_i\le s$, we have $m\le\min(\alpha,s)\le k/2$ and $\alpha_i+\beta_i\le k$.
+\end{itemize}
+By Proposition~\ref{prop:S}, $|\G\cap Z(\Psi)|\ge(p+1)/2$, so $m\ge1$ and for some $i$
+\[|\G\cap Z(\Psi_i)|\ge\frac2k\Big(\frac{p+1}2-k-\frac{k^2}8\Big)>\frac pk-\frac k4-2>k^4\sqrt p-\frac k4-2 .\]
+On the other hand, if $(\alpha_i,\beta_i)=(1,1)$, then $Z(\Psi_i)$ is a line not containing $\G$ or a hyperbola, and Lemmas~\ref{lem:L} and~\ref{lem:H} give $|\G\cap Z(\Psi_i)|<(4k^2+4k)\sqrt p+4k^2\le(k^4-1)\sqrt p$ (as $4k^2+4k+2\le k^4$ for $k\ge3$ and $4k^2<\sqrt p$). Otherwise Lemma~\ref{lem:X} applies (note $k<p$), with $\alpha_i\beta_i\le k^2/4$, $\alpha_i+\beta_i\le k$ and $N\le p+1+\frac{(k-2)^2}2\sqrt p\le\frac32p$:
+\[|\G\cap Z(\Psi_i)|\le\frac{(k-1)^2k^2}2\sqrt p+(k-1)^2k+(k-1)\sqrt{3p}+\frac{k^2}2+2<\Big(\frac{k^4}2+2k\Big)\sqrt p+k^3\le(k^4-1)\sqrt p .\]
+Both contradict the lower bound, since $\sqrt p>\frac k4+2$. So $\G$ is contained in a line, and $f$ is affine. \qed
+
+\begin{remark}\label{rem:thresholds}
+The condition $p>k^{10}$ is convenient but not the limit of the method: the leading terms compare $p/k$ with $(k-1)^2\,2\alpha\beta\sqrt p$, $\alpha\beta\le k^2/4$. Evaluating the bounds of Proposition~\ref{prop:S} and Lemmas~\ref{lem:L}, \ref{lem:H}, \ref{lem:X} for each possible shape of $\Psi$ (\texttt{code/thresholds.py}, floating point) indicates that the same proof works for $p$ larger than about $7.1\times10^4$ for $k=5$, $2.5\times10^5$ for $k=6$, $7.6\times10^5$ for $k=7$ and $2.5\times10^6$ for $k=8$ (the program prints $71165$, $254097$, $762011$, $2490941$). We have not written these values out as theorems. For $k=5$ this would leave the primes $61\le p<7.1\times10^4$, $p\equiv 1\pmod 5$, open. The character sum bounds are far from the truth for such $p$ (for $p=61$, $k=5$ the largest value of $N_\sigma$ in the proof of Lemma~\ref{lem:L} is $8$, the bound used is $18$).
+\end{remark}
+
+\section{Index four: proof of Theorem~\ref{thm:4}}\label{sec:four}
+
+In this section $k=4$, $p=4e+1$, and $\G$ has property~\eqref{P}. The primes $p=5$ and $p=13$ are treated separately at the end of the section (\S\ref{sec:513}). \emph{In \S\S\ref{sec:tools}--\ref{sec:LHyp} we assume $p\ge17$.} Then $e\ge4$, and $e\ne5,6,8$ because $4e+1$ is prime; so $e=4$ or $e\ge7$. Let
+\[a=\lfloor e/2\rfloor,\qquad b=\lceil e/2\rceil,\qquad a+b=e,\quad a\le b\le a+1,\quad a\ge2.\]
+By Lemma~\ref{lem:dual}, $h(a,b)+h(b,a)\le p$, so after exchanging $x$ and $y$ if necessary,
+\begin{equation}\label{eq:box}
+h(a,b)\le\frac{p-1}2=2e .
+\end{equation}
+The lines through a point of $\G$ and the other points of $\G$ have slopes outside $\cD$; there are $p+1-(e+2)=3e$ such slopes.
+
+\subsection{Tools}\label{sec:tools}
+Lemmas~\ref{lem:F} and~\ref{lem:C1} hold for every $k\ge2$ and every $p$. A polynomial $\Phi=A(y)+xB(y)$ with $B\ne0$, $\gcd(A,B)=1$ and $v=\max(\deg A,\deg B)$ is called \emph{primitive of bidegree $(1,v)$}; it is irreducible. If $v=1$ it defines a line of slope $\ne0,\infty$ or a hyperbola (\S\ref{sec:LH}).
+
+\begin{lemma}\label{lem:F}
+Let $S,T\subseteq\F_p^2$ be disjoint finite sets and $\mathcal V$ a space of polynomials. Write $h_S(\mathcal V)$ for the dimension of the space of functions on $S$ induced by $\mathcal V$. Then $h_{S\cup T}(\mathcal V)\ge h_S(\mathcal V)+h_T(\mathcal V\cap I(S))$, where $I(S)$ is the ideal of $S$. If $\Phi$ vanishes on $S$ and nowhere on $T$, then $h_T(\mathcal V\cap I(S))\ge h_T(a',b')$ whenever $\Phi\cdot\Pol_{a',b'}\subseteq\mathcal V$.
+\end{lemma}
+\begin{proof}
+The restriction map from $\mathcal V|_{S\cup T}$ to $\mathcal V|_S$ is onto, and its kernel contains the functions induced by $\mathcal V\cap I(S)$, which form a space of dimension $h_T(\mathcal V\cap I(S))$. Multiplication by the nowhere vanishing function $\Phi|_T$ does not change dimensions.
+\end{proof}
+
+\begin{lemma}\label{lem:C1}
+Let $\Phi$ be primitive of bidegree $(1,v)$, $v\ge1$, and let $\G'\subseteq\G\cap Z(\Phi)$. Let $a'\ge0$ and $b'\ge v-1$.
+\begin{enumerate}
+\item[(a)] $h_{\G'}(a',b')=\min(|\G'|,\ a'v+b'+1)$.
+\item[(b)] If $Q\in\Pol_{a',b'}$ is not divisible by $\Phi$, then $Q$ vanishes at no more than $a'v+b'$ points of $\G\cap Z(\Phi)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The linear map $\varepsilon\colon\Pol_{a',b'}\to\F_p[y]_{\le a'v+b'}$, $Q\mapsto B^{a'}Q(-A/B,y)$, has kernel $\{Q:\Phi\mid Q\}=\Phi\cdot\Pol_{a'-1,b'-v}$ (Gauss's lemma), of dimension $a'(b'-v+1)$. So its image has dimension $(a'+1)(b'+1)-a'(b'-v+1)=a'v+b'+1$, and $\varepsilon$ is onto. At a point $(x_0,y_0)$ of $Z(\Phi)$ we have $B(y_0)\ne0$ (otherwise $A(y_0)=0$ too) and $Q(x_0,y_0)=\varepsilon(Q)(y_0)/B(y_0)^{a'}$. The $y$-coordinates of the points of $\G$ are distinct. So (b) holds, because $\varepsilon(Q)\ne0$ has at most $a'v+b'$ roots; and the functions induced on $\G'$ by $\Pol_{a',b'}$ correspond to the functions induced by $\F_p[y]_{\le a'v+b'}$ on $|\G'|$ distinct values of $y$, which gives (a).
+\end{proof}
+
+\begin{lemma}\label{lem:A}
+Let $\Phi$ be primitive of bidegree $(1,v)$ with $1\le v\le a+1$ and let $n=|\G\cap Z(\Phi)|$.
+\begin{enumerate}
+\item[(1)] If $v\ge3$, then $n\le2e$.
+\item[(2)] If $v=2$, then $n\le(p+3)/2=2e+2$.
+\item[(3)] If $Z(\Phi)$ is a hyperbola, then $n\le2e$.
+\item[(4)] If $Z(\Phi)$ is a line, then $n=p$ or $n\le3e$.
+\end{enumerate}
+The bound in $(2)$ also holds with the roles of $x$ and $y$ exchanged, that is, for a curve $B_0(x)+yB_1(x)=0$ where $B_0,B_1$ are coprime polynomials of maximal degree $2$.
+\end{lemma}
+\begin{proof}
+(1) Suppose $n\ge2e+1$. For $0\le a',b'\le e$ with $b'\ge v-1$ and $e-b'\ge v-1$, Lemmas~\ref{lem:dual} and~\ref{lem:C1}(a) give
+\[\min(n,a'v+b'+1)+\min\big(n,(e-a')v+e-b'+1\big)\le h(a',b')+h(e-a',e-b')\le4e+1 .\]
+If $v\ge4$ take $(a',b')=(a,b)$; this is allowed since $v-1\le a\le b$. Then $av+b+1\ge3a+e+1\ge2e+1$ and $bv+a+1\ge2e+1$ (as $3a\ge e$), so the left side is at least $4e+2$. If $v=3$ take $(a',b')=(e/2,e/2)$ for even $e$ and $(a',b')=(\frac{e-1}2,\frac{e+3}2)$ for odd $e$; then $2\le b'\le e-2$ (for even $e$ because $e\ge4$, for odd $e$ because $e\ge7$) and $3a'+b'=2e$, hence also $3(e-a')+(e-b')=2e$, and the left side is $4e+2$. Both are contradictions.
+
+(2) The points of $Z(\Phi)$ are the points $(S(y),y)$ with $S=-A/B$ a rational function of degree $2$. For $x_0\in\F_p$ the $y$ with $S(y)=x_0$ are the roots of $A+x_0B$, a polynomial of degree at most $2$. The number of $x_0$ for which it has exactly one root in $\F_p$ is at most $3$: at most one $x_0$ for which the coefficient of $y^2$ vanishes (the coefficients of $y^2$ in $A$ and $B$ are not both $0$), and at most two roots $x_0$ of the discriminant of $A+xB$ with respect to $y$, a polynomial in $x$ of degree at most $2$. This discriminant is not identically zero: otherwise $\Phi$, which is irreducible in $\F_p(x)[y]$ by Gauss's lemma and of degree $2$ in $y$, would have a double root in $\F_p(x)$ (as $p\neq2$). The points of $\G\cap Z(\Phi)$ have distinct $x$-coordinates $x_0$, the corresponding sets of roots are non-empty and pairwise disjoint subsets of $\F_p$, and all but three of them have two elements. So $n\le3+(p-3)/2$. The last sentence of the lemma follows by exchanging the roles of $x$ and $y$.
+
+(3) After a translation the hyperbola is $xy=D$, with points $Q_u=(D/u,u)$, and by~\eqref{eq:hypslope} the set $U=\{u:Q_u\in\G\}$, $|U|=n$, satisfies: $uu'\notin-DC$ for distinct $u,u'\in U$. Identify $\F_p^*/C$ with $\mathbb Z/4$, let $\delta$ be the class of $-D$ and $n_i$ the number of elements of $U$ in the class $i$. Then: if $i\ne j$ and $n_i,n_j>0$, then $i+j\ne\delta$; and if $n_i\ge2$, then $2i\ne\delta$. If $\delta$ is odd, the classes fall into two pairs $\{i,\delta-i\}$, and from each pair only one class meets $U$; so $n\le2e$. If $\delta$ is even, the two classes with $2i=\delta$ contain at most one element of $U$ each, and the other two form a pair $\{i,\delta-i\}$; so $n\le e+2\le 2e$.
+
+(4) If $\G\not\subseteq Z(\Phi)$, take $P\in\G$ off the line; the lines joining $P$ to the $n$ points of $\G$ on the line have distinct slopes outside $\cD$, so $n\le3e$.
+\end{proof}
+
+We record what the proof of (3) gives more precisely.
+\begin{equation}\tag{$*$}\label{star}
+\parbox{0.88\textwidth}{\emph{Let $V\subseteq\F_p^*$ and let $\kappa$ be a coset of $C$ such that $uu'\notin\kappa$ for all distinct $u,u'\in V$. Then either all but at most two elements of $V$ lie in one coset of $C$, or $V$ is contained in the union of two cosets of $C$.}}
+\end{equation}
+
+\begin{lemma}\label{lem:B}
+Let $L$ be a line with $|\G\cap L|\ge e+1$ and $\G\not\subseteq L$. Then $J=\G\setminus L$ has at least $e+1$ points and is contained in a line or in a hyperbola.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:A}(4), $j:=|J|\ge p-3e=e+1$. The line $L$ has slope $\ne0,\infty$; let $\ell$ be its equation, of bidegree $(1,1)$. By Lemma~\ref{lem:F} (with $\Phi=\ell$, $\ell\cdot\Pol_{a-1,b-1}\subseteq\Pol_{a,b}$), Lemma~\ref{lem:C1}(a) and~\eqref{eq:box},
+\[2e\ge h(a,b)\ge\min(|\G\cap L|,a+b+1)+h_J(a-1,b-1)=e+1+h_J(a-1,b-1).\]
+So $h_J(a-1,b-1)\le e-1$. Apply Lemma~\ref{lem:inc} to $J$ with $\beta=b-1$: $c(0)=\min(j,b)=b$, and $c(i)\ge1$ for $1\le i\le a-1$ because $h_J(i-1,b-1)\le e-1<j$. As $\sum_{i=1}^{a-1}c(i)\le e-1-b=a-1$, we get $c(1)=1$, so $h_J(1,b-1)=b+1$ and $\dim I_{1,b-1}(J)=2b-(b+1)=b-1\ge1$.
+
+Take $0\ne Q_1\in I_{1,b-1}(J)$. It is not in $\F_p[y]$ (it would vanish at $j>b-1$ distinct values of $y$). So $Q_1=G(y)\Phi'$ with $\Phi'$ primitive of bidegree $(1,v')$, $\deg G\le b-1-v'$. If $v'=0$, $Z(\Phi')$ is a vertical line and $j\le(b-1)+1<e+1$; so $v'\ge1$. The number of points of $J$ on $Z(\Phi')$ is at least $j-(b-1-v')\ge e+2-b+v'>v'+b-1$. By Lemma~\ref{lem:C1}(b), every element of $I_{1,b-1}(J)$ is divisible by $\Phi'$, hence of the form $G_1(y)\Phi'$ with $\deg G_1\le b-1-v'$ and $G_1$ vanishing at the $j_0$ points of $J\setminus Z(\Phi')$, which have distinct $y$-coordinates. So $b-1=\dim I_{1,b-1}(J)\le\max(0,b-v'-j_0)$, which forces $v'=1$ and $j_0=0$.
+\end{proof}
+
+\subsection{Reduction to two configurations}\label{sec:two}
+\begin{proposition}\label{prop:two}
+If $\G$ is not contained in a line, then there are a line $L$ with $|\G\cap L|\ge e+1$ and a curve $Y$, a line or a hyperbola, such that $\G\setminus L\subseteq Y$ and $|\G\setminus L|\ge e+1$.
+\end{proposition}
+\begin{proof}
+Let $c(i)=h(i,b)-h(i-1,b)$ as in Lemma~\ref{lem:inc} with $S=\G$, $\beta=b$. By~\eqref{eq:box}, $h(i-1,b)\le 2e<p$ for $i\le a$, so $c(i)\ge1$ for $i\le a$.
+
+\emph{$I_{2,b}\ne0$.} Otherwise $c(0)=c(1)=c(2)=b+1$ and $h(a,b)\ge3(b+1)+(a-2)=2b+e+1>2e$, contradicting~\eqref{eq:box}.
+
+\emph{Case I: $I_{1,b}\ne0$.} Let $0\ne Q\in I_{1,b}$. As $Q\notin\F_p[y]$, $Q=G(y)\Phi$ with $\Phi$ primitive of bidegree $(1,v)$ and $\deg G\le b-v$; $v\ge1$ since otherwise $|\G|\le b+1$. So $|\G\cap Z(\Phi)|\ge p-(b-v)\ge3e+2$, and $v\le b\le a+1$. By Lemma~\ref{lem:A}, $Z(\Phi)$ is a line containing $\G$, contrary to the assumption.
+
+\emph{Case II: $I_{1,b}=0$.} Take $0\ne Q\in I_{2,b}$ and write $Q=G(y)H(x)\Psi$, where $\Psi$ has no non-constant factor in $\F_p[x]$ or $\F_p[y]$. If $\deg_x\Psi=0$ then $\Psi$ is constant and $|\G|\le b+2$, which is false. If $\deg_x\Psi=1$, then $\deg H\le1$ and $\Psi$ is primitive of bidegree $(1,v)$ with $1\le v\le b-\deg G$, and $|\G\cap Z(\Psi)|\ge p-1-(b-v)\ge3e+1$; by Lemma~\ref{lem:A}, $\G$ is contained in a line. So $\Psi$ has bidegree $(2,w)$ with $1\le w\le b-\deg G$, $H$ is constant, and
+\begin{equation}\label{eq:G2}
+|\G\cap Z(\Psi)|\ge p-(b-w).
+\end{equation}
+
+\emph{II-a: $\Psi$ is irreducible over $\F_p$.} We show that this is impossible.
+
+If $w\ge3$, define $a'$ by $a'-1=\min\big(a-1,\lfloor(4e-3b)/w\rfloor\big)$, so $1\le a'\le a$. If some $Q'\in I_{a',b}$ were not divisible by $\Psi$, Lemma~\ref{lem:res} would give $|\G\cap Z(\Psi)|\le2b+a'w$; but $(a'-1)w\le4e-3b$ means $2b+a'w<p-b+w$, contradicting~\eqref{eq:G2}. So $I_{a',b}\subseteq\Psi\cdot\Pol_{a'-2,b-w}$ and $h(a',b)\ge(a'+1)(b+1)-(a'-1)(b-w+1)=2b+2+(a'-1)w$. Now $(a'-1)w\ge2a-1$: if $a'=a$ this is $(a-1)w\ge3a-3\ge2a-1$, and otherwise $(a'-1)w\ge4e-3b-w+1\ge4e-4b+1=4a+1$. Hence $h(a,b)\ge h(a',b)\ge2e+1$, contradicting~\eqref{eq:box}.
+
+If $w=1$, $Z(\Psi)$ is a curve $B_0(x)+yB_1(x)=0$ as in the last sentence of Lemma~\ref{lem:A}, so $|\G\cap Z(\Psi)|\le2e+2<p-b+1$, contradicting~\eqref{eq:G2}.
+
+If $w=2$, write $\Psi=b_2(x)y^2+b_1(x)y+b_0(x)$ with $\deg b_i\le2$, $b_2\ne0$, and $\Delta=b_1^2-4b_0b_2$, $\deg\Delta\le4$. If $(x_0,y_0)\in\F_p^2$ is a point of $Z(\Psi)$, then $\Delta(x_0)$ is a square in $\F_p$ (possibly $0$): if $b_2(x_0)\ne0$ it is the discriminant of a quadratic polynomial with a root in $\F_p$, and if $b_2(x_0)=0$ then $\Delta(x_0)=b_1(x_0)^2$. Since $\Psi$ is irreducible in $\F_p(x)[y]$, $\Delta$ is not a square in $\F_p(x)$, in particular $\Delta\ne0$. If $\Delta=cG_0^2$ with $c$ a non-square and $G_0\in\F_p[x]$, then $\Delta(x_0)$ is a square only if $G_0(x_0)=0$, and $|\G\cap Z(\Psi)|\le2$, contradicting~\eqref{eq:G2}. Otherwise $\Delta$ has a root of odd multiplicity in $\Fb$, and Lemma~\ref{lem:W}, for the quadratic character $\eta$, gives $|\sum_{x_0}\eta(\Delta(x_0))|\le3\sqrt p$. Let $n_+,n_-,n_0$ be the numbers of $x_0\in\F_p$ with $\eta(\Delta(x_0))=1,-1,0$; then $n_0\le4$ and $n_++n_0=\frac12\big(p+n_0+(n_+-n_-)\big)\le\frac12(p+3\sqrt p)+2$. The points of $\G$ have distinct $x$-coordinates, so $|\G\cap Z(\Psi)|\le\frac12(p+3\sqrt p)+2$. With~\eqref{eq:G2} this gives $p-b\le\frac12(p+3\sqrt p)$, i.e.\ $p\le2b+3\sqrt p$. As $2b\le e+1=(p+3)/4$, this implies $3p\le12\sqrt p+3$, which is false for $p\ge29$; and for $p=17$ we have $b=2$ and $17>4+3\sqrt{17}$.
+
+\emph{II-b: $\Psi=\Phi_1\Phi_2$ over $\F_p$.} Both factors have degree $1$ in $x$ (a factor of degree $0$ in $x$ would lie in $\F_p[y]$), so $\Phi_i$ is primitive of bidegree $(1,v_i)$ with $v_i\ge1$, $v_1+v_2=w\le b$. We number them so that $v_1\ge v_2$. Let $n_i=|\G\cap Z(\Phi_i)|$; by~\eqref{eq:G2}, $|\G\cap(Z(\Phi_1)\cup Z(\Phi_2))|\ge p-b+w$.
+
+If one of the $Z(\Phi_i)$ is a line containing at least $e+1$ points of $\G$, Lemma~\ref{lem:B} gives the assertion. Suppose this is not the case. If $Z(\Phi_i)$ is a line, then $n_i\le e$ and $n_{3-i}\ge p-b+w-e>2e+2$, so by Lemma~\ref{lem:A} $Z(\Phi_{3-i})$ is a line with more than $e$ points of $\G$, which we excluded. So neither is a line, and Lemma~\ref{lem:A} gives $n_1,n_2\le2e+2$. Hence for $i=1,2$
+\begin{equation}\label{eq:ni}
+n_i'\ :=\ |\G\cap Z(\Phi_i)\setminus Z(\Phi_{3-i})|\ \ge\ p-b+w-(2e+2)=2e-1-b+w .
+\end{equation}
+Let $S=\G\cap Z(\Phi_1)$ and $T=\G\cap Z(\Phi_2)\setminus Z(\Phi_1)$. By Lemma~\ref{lem:F} (with $\Phi=\Phi_1$ and $\Phi_1\Pol_{a-1,b-v_1}\subseteq\Pol_{a,b}$) and Lemma~\ref{lem:C1}(a) (note $b\ge v_1-1$ and $b-v_1\ge v_2-1$),
+\begin{equation}\label{eq:split}
+h(a,b)\ge\min(n_1,av_1+b+1)+\min\big(n_2',(a-1)v_2+b-v_1+1\big).
+\end{equation}
+Suppose $v_1\ge2$. By~\eqref{eq:ni}, $n_1\ge2e-1-b+w\ge a+e+1=2a+b+1$ (as $w\ge2$), so the first term of~\eqref{eq:split} is at least $2a+b+1$, and by~\eqref{eq:box} the second is at most $2e-(2a+b+1)=b-1$. Since $n_2'>b-1$ by~\eqref{eq:ni}, we get $(a-1)v_2+b-v_1+1\le b-1$, i.e.\ $(a-1)v_2+2\le v_1\le b-v_2$, so $av_2+2\le b\le a+1$, which is impossible.
+
+So $v_1=v_2=1$ and $w=2$; both curves are hyperbolas, and $n_1,n_2\le2e$ by Lemma~\ref{lem:A}(3). Let $T_0=\G\setminus(Z(\Phi_1)\cup Z(\Phi_2))$. Apply Lemma~\ref{lem:F} twice: first to $S$ and $T\cup T_0$ with $\mathcal V=\Pol_{a,b}$, where $\mathcal V\cap I(S)\supseteq\mathcal V_1:=\Phi_1\Pol_{a-1,b-1}$; then to $T$ and $T_0$ with $\mathcal V_1$, where $h_T(\mathcal V_1)=h_T(a-1,b-1)$ and $\mathcal V_1\cap I(T)\supseteq\Phi_1\Phi_2\Pol_{a-2,b-2}$, and $\Phi_1\Phi_2$ vanishes nowhere on $T_0$. With Lemma~\ref{lem:C1}(a) this gives
+\[h(a,b)\ge\min(n_1,e+1)+\min(n_2',e-1)+h_{T_0}(a-2,b-2)\ge(e+1)+(e-1)+\min(|T_0|,1),\]
+by~\eqref{eq:ni}. By~\eqref{eq:box}, $T_0=\emptyset$, so $p\le n_1+n_2\le4e$, a contradiction.
+\end{proof}
+
+\subsection{Points off a curve}\label{sec:E}
+The following consequence of Lemma~\ref{lem:square} holds for every $k\ge3$ and every $p$.
+
+\begin{lemma}\label{lem:E}
+Let $k\ge3$, let $Q\in\Pol_{\alpha,\beta}$ with $0\le\alpha,\beta\le e$, and let $E=\G\setminus Z(Q)$.
+\begin{enumerate}
+\item[(1)] $\sum_{P\in E}Q(P)g(P)=0$ for every $g\in\Pol_{e-\alpha,e-\beta}$.
+\item[(2)] If $E\ne\emptyset$, then $|E|\ge2e-\alpha-\beta+2$.
+\end{enumerate}
+In particular, a line which does not contain $\G$ contains at most $p-2e$ points of $\G$.
+\end{lemma}
+\begin{proof}
+(1) $Qg\in\Pol_{e,e}$, so $\sum_{P\in\G}Q(P)g(P)=0$ by Lemma~\ref{lem:square}, and $Q$ vanishes on $\G\setminus E$.
+
+(2) Suppose $1\le|E|\le2e-\alpha-\beta+1$. Choose $P_0\in E$ and write $E\setminus\{P_0\}=E_1\sqcup E_2$ with $|E_1|\le e-\alpha$, $|E_2|\le e-\beta$. The polynomial $g=\prod_{P\in E_1}(x-x_P)\prod_{P\in E_2}(y-y_P)$ lies in $\Pol_{e-\alpha,e-\beta}$, vanishes on $E\setminus\{P_0\}$, and $g(P_0)\ne0$ because the points of $\G$ have distinct $x$-coordinates and distinct $y$-coordinates. So the sum in (1) is $Q(P_0)g(P_0)\ne0$, a contradiction.
+
+For the last statement let $L$ be a line with $\G\not\subseteq L$. If the slope of $L$ is in $\cD$, then $|\G\cap L|=1\le p-2e$. Otherwise $L$ is the zero set of a polynomial in $\Pol_{1,1}$, and (2) gives $|\G\setminus L|\ge2e$.
+\end{proof}
+
+\subsection{Two lines}
+\begin{lemma}\label{lem:T1}
+Let $p\ge17$. If $\G$ is contained in the union of two lines, then it is contained in one of them.
+\end{lemma}
+\begin{proof}
+Suppose $\G\subseteq L_1\cup L_2$, $\G\not\subseteq L_1$, $\G\not\subseteq L_2$. By Lemma~\ref{lem:E}, $|\G\setminus L_1|\ge2e$ and $|\G\setminus L_2|\ge2e$. In particular each line contains more than one point of $\G$, so the slopes $c_1,c_2$ are not in $\cD$; write $L_i=\{y=c_ix+d_i\}$. Note that for a line $y=cx+d$ with $c\ne0$ the monomial $x^sy^t$ restricts to a polynomial in $x$ of degree exactly $s+t$; so the restrictions of the elements of $\Pol_{e-1,e-1}$ to such a line are all polynomials in $x$ of degree at most $2e-2$.
+
+\emph{There is a point of $\G$ on $L_1\cap L_2$.} The sets $\G\setminus L_1$ and $\G\setminus L_2$ are disjoint and $p=4e+1$. So if $\G\cap L_1\cap L_2=\emptyset$, one of them, say $\G\setminus L_2=\G\cap L_1$, has exactly $2e$ elements; let $A_0$ be the set of their $x$-coordinates. By Lemma~\ref{lem:E}(1) for $Q=y-c_2x-d_2$,
+\[\sum_{x\in A_0}\big((c_1-c_2)x+d_1-d_2\big)x^n=0\qquad(0\le n\le2e-2).\]
+If $c_1=c_2$, then $d_1\ne d_2$ and $n=0$ gives $2e(d_1-d_2)=0$, which is false. If $c_1\ne c_2$, translate the common point of the lines to the origin, so that $d_1=d_2=0$ and $0\notin A_0$. Then the power sums of the $2e$ elements of $A_0$ of exponents $1,\dots,2e-1$ vanish, and by Newton's identities (note $2e<p$) $\prod_{x\in A_0}(X-x)=X^{2e}-\omega$ with $\omega\ne0$. So $A_0$ is the set of all roots of $X^{2e}-\omega$ in $\F_p$, and since $x^{2e}=\pm1$ for $x\in\F_p^*$, $A_0$ is the set of squares or the set of non-squares in $\F_p^*$. Then the point of $\G$ with $x$-coordinate $0$ is not on $L_1$, so it is on $L_2=\{y=c_2x\}$ and is the origin, which lies on $L_1$: a contradiction.
+
+So there is exactly one point of $\G$ on $L_1\cap L_2$, the lines are not parallel, $c_1\ne c_2$, and $|\G\setminus L_1|=|\G\setminus L_2|=2e$. After a translation the common point is the origin: $L_i=\{y=c_ix\}$, $(0,0)\in\G$. Let
+\[A=\{x\ne0:(x,c_1x)\in\G\},\qquad B=\{x\ne0:(x,c_2x)\in\G\};\qquad A\sqcup B=\F_p^*,\quad|A|=|B|=2e.\]
+
+\emph{$B$ is the set of squares or the set of non-squares of $\F_p^*$.} Apply Lemma~\ref{lem:E}(1) to $Q=y-c_1x$. Here $E=\{(x,c_2x):x\in B\}$ and $Q(x,c_2x)=(c_2-c_1)x$. Hence $\sum_{x\in B}x^{n+1}=0$ for $0\le n\le2e-2$, and exactly as in the preceding paragraph $B$ is the set of all $x$ with $x^{2e}=1$ or the set of all $x$ with $x^{2e}=-1$. Consequently $A$ is the other of these two sets, and the quotients $x_1/x_2$, $x_1\in A$, $x_2\in B$, are exactly the non-squares.
+
+\emph{A polynomial identity.} For $x_1\in A$, $x_2\in B$ and $z\in\F_p\setminus\{c_1\}$, the line through $(x_1,c_1x_1)$ and $(x_2,c_2x_2)$ has slope $z$ if and only if $x_1(c_1-z)=x_2(c_2-z)$, i.e.\ $x_1/x_2=(z-c_2)/(z-c_1)$. Let $z\in C\cup\{0\}$. Then $z\ne c_1,c_2$, and by~\eqref{P} the non-zero element $(z-c_2)/(z-c_1)$ is not a non-square. So the polynomial
+\[\Pi(z)=(z-c_1)^{2e}-(z-c_2)^{2e}=\sum_{n=0}^{2e-1}\pi_nz^n,\qquad\pi_n=\binom{2e}n\big((-c_1)^{2e-n}-(-c_2)^{2e-n}\big),\]
+vanishes on $C\cup\{0\}$. Thus $\pi_0=0$, and since $z^e=1$ on $C$, the polynomial $\sum_{r=0}^{e-1}(\pi_r+\pi_{r+e})z^r$ of degree less than $e$ vanishes at the $e$ elements of $C$:
+\begin{equation}\label{eq:pi}
+\pi_r+\pi_{r+e}=0\qquad(0\le r\le e-1).
+\end{equation}
+All binomial coefficients $\binom{2e}n$, $0\le n\le 2e$, are non-zero in $\F_p$, as $2e<p$. For $r=0$, \eqref{eq:pi} gives $\pi_e=0$, i.e.\ $c_1^e=c_2^e=:\sigma$. For $1\le r\le e-1$ put $m=e-r$; using $(-c_i)^{e+m}=(-1)^{e+m}\sigma c_i^m$ and $\binom{2e}{e+r}=\binom{2e}m$, \eqref{eq:pi} reads
+\[(-1)^m(c_1^m-c_2^m)\Big((-1)^e\sigma\binom{2e}{e-m}+\binom{2e}m\Big)=0 .\]
+Let $R$ be the set of $m\in\{1,\dots,e-1\}$ with $c_1^m\ne c_2^m$. With $\theta=-(-1)^e\sigma$ we get $\binom{2e}m=\theta\binom{2e}{e-m}$ for $m\in R$, hence
+\begin{equation}\label{eq:binom}
+\binom{2e}m\binom{2e}{e-m'}=\binom{2e}{m'}\binom{2e}{e-m}\quad\text{in }\F_p\qquad(m,m'\in R).
+\end{equation}
+
+\emph{Contradiction.} Clearly $1\in R$. If $c_1^2\ne c_2^2$, then $2\in R$ (note $e-1\ge2$). Using $\binom{2e}{e-2}=\binom{2e}{e-1}\frac{e-1}{e+2}$ and $\binom{2e}2=e(2e-1)$, \eqref{eq:binom} for $(m,m')=(1,2)$ becomes $2e(e-1)=e(2e-1)(e+2)$, i.e.\ $e^2(2e+1)=0$ in $\F_p$. If $c_2=-c_1$, then $c_1^e=c_2^e$ shows that $e$ is even, so $e\ge4$ and $3\in R$. Using $\binom{2e}{e-3}=\binom{2e}{e-1}\frac{(e-1)(e-2)}{(e+2)(e+3)}$ and $\binom{2e}3=\frac{2e(2e-1)(e-1)}3$, \eqref{eq:binom} for $(m,m')=(1,3)$ becomes $3(e-2)=(2e-1)(e+2)(e+3)$, i.e.\ $e(2e+1)(e+4)=0$ in $\F_p$. Both are impossible, because $e$, $2e+1$ and $e+4$ are positive integers smaller than $p=4e+1$.
+\end{proof}
+
+\subsection{A line and a hyperbola}\label{sec:LHyp}
+\begin{lemma}\label{lem:T2}
+Let $p\ge17$. If $\G\subseteq L\cup H$ for a line $L$ and a hyperbola $H$, then $\G\subseteq L$.
+\end{lemma}
+\begin{proof}
+Suppose $\G\subseteq L\cup H$ and $\G\not\subseteq L$. By Lemma~\ref{lem:E}, $|\G\setminus L|\ge2e$, and $\G\setminus L\subseteq H$. By Lemma~\ref{lem:A}(3), $|\G\cap H|\le2e$. Hence $\G\cap H=\G\setminus L$ has exactly $2e$ points and $|\G\cap L|=2e+1$. So the slope $\lambda$ of $L$ is not in $\cD$. After a translation $H=\{xy=D\}$, $D\ne0$, and $L=\{y=\lambda x+\nu\}$; $H$ has the points $Q_u=(D/u,u)$; let $U=\{u\in\F_p^*:Q_u\in\G\}$, $|U|=2e$. As in the proof of Lemma~\ref{lem:A}(3), $uu'\notin-DC$ for distinct $u,u'\in U$, and~\eqref{star} applies to $U$. Since $2e>e+2$, the first alternative of~\eqref{star} is impossible; so $U$ is contained in the union of two cosets of $C$, and as $|U|=2e$ it is equal to this union.
+
+The $x$-coordinates of the points of $\G\cap H$ form the set $D/U$, which is again the union of two cosets of $C$. As the points of $\G$ have distinct $x$-coordinates, the set of $x$-coordinates of the $2e+1$ points of $\G\cap L$ is $S=\F_p\setminus(D/U)$, that is, $0$ together with the other two cosets of $C$. For a coset $wC$ and an integer $j$ not divisible by $e$ we have $\sum_{x\in wC}x^j=0$. Since $e\ge3$, this gives $\sum_{x\in S}x=\sum_{x\in S}x^2=0$, and therefore
+\[M_{1,1}=\sum_{(x,y)\in\G}xy=\sum_{x\in S}x(\lambda x+\nu)+\sum_{u\in U}\frac Du\,u=2eD\ne0,\]
+contradicting Lemma~\ref{lem:square}.
+\end{proof}
+
+The proofs of Lemmas~\ref{lem:T1} and~\ref{lem:T2} also work for $p=13$ ($e=3$); we do not need this.
+
+\subsection{The primes $5$ and $13$, and the proof of Theorem~\ref{thm:4}}\label{sec:513}
+\begin{proof}[Proof of Theorem~\ref{thm:4}]
+Let $p\ge17$. If $\G$ were not contained in a line, Proposition~\ref{prop:two} would give a line $L$ and a line or hyperbola $Y$ with $\G\subseteq L\cup Y$ and $\G\not\subseteq L$. If $Y$ is a hyperbola this contradicts Lemma~\ref{lem:T2}. If $Y$ is a line, then $\G\subseteq Y$ by Lemma~\ref{lem:T1}, contrary to the assumption.
+
+Let $p=5$, so $e=1$. For a polynomial $g\in\F_p[x]$ of degree at most $p-1$, $\sum_{x\in\F_p}g(x)$ is minus the coefficient of $x^{p-1}$ in $g$. Write $f$ as a polynomial of degree $d\le4$. By Lemma~\ref{lem:square}, $M_{0,1}=M_{1,1}=0$, so the coefficients of $x^4$ and $x^3$ in $f$ vanish and $d\le2$. If $d=2$, then $f^2$ has degree $4$ and $M_{0,2}=\sum_xf(x)^2\ne0$; but $M_{0,2}=\sum_yy^2=0$ because $f$ is a permutation. So $d\le1$.
+
+For $p=13$ see Appendix~\ref{sec:p13}.
+\end{proof}
+
+\section{Indices two and three}\label{sec:23}
+
+In this section we prove the statement of Theorem~\ref{thm:G} for $k=2$ and $k=3$ and all $p$. Both results are known (see \S\ref{sec:related}); the proofs given here use only Lemmas~\ref{lem:square}, \ref{lem:dual}, \ref{lem:C1} and~\ref{lem:E}. For $k=1$ there is nothing to prove: no two points span a line with slope in $\cD=\F_p\cup\{\infty\}$, so no $\G$ with property~\eqref{P} exists.
+
+\begin{proposition}\label{prop:k2}
+Let $k=2$, so that $C$ is the set of non-zero squares of $\F_p$, $p$ an odd prime. If $f-c\,\id$ is a permutation of $\F_p$ for every $c\in C\cup\{0\}$, then $f$ is affine.
+\end{proposition}
+\begin{proof}
+Here $p-1=2e$. Write $f$ as a polynomial of degree $d\le p-1$. For $g\in\F_p[x]$ of degree at most $p-1$, $\sum_{x\in\F_p}g(x)$ is minus the coefficient of $x^{p-1}$ in $g$. Since $M_{0,1}=0$, we have $d\le p-2=2e-1$. Suppose $d\ge2$. We choose $i\ge1$ such that $e\le id\le2e-1$ and $i\le e$: if $d>e$ take $i=1$; if $d\le e$ take $i=\lceil e/d\rceil$, so that $e\le id\le e+d-1\le2e-1$ and $i\le\lceil e/2\rceil\le e$. Put $t=2e-id$; then $1\le t\le e$ and $t+i=2e-i(d-1)\le2e-1=p-2$. So $M_{t,i}=0$ by Lemma~\ref{lem:square}. But $x^tf(x)^i$ is a polynomial of degree $t+id=p-1$, so $M_{t,i}=\sum_xx^tf(x)^i\ne0$. This contradiction shows $d\le1$.
+\end{proof}
+
+\begin{proposition}\label{prop:k3}
+Let $k=3$ and let $p\equiv1\pmod3$ be prime. If $f-c\,\id$ is a permutation of $\F_p$ for every $c\in C\cup\{0\}$, then $f$ is affine.
+\end{proposition}
+\begin{proof}
+Here $p=3e+1$ and $e\ge2$. By Lemma~\ref{lem:dual} with $(a,b)=(1,e)$, $h(1,e)+h(e-1,0)\le p$. As the points of $\G$ have distinct $x$-coordinates, $h(e-1,0)=e$; so $h(1,e)\le2e+1<2(e+1)=\dim\Pol_{1,e}$, and there is a non-zero $Q=A_1(y)+xB_1(y)\in I_{1,e}$. Here $B_1\ne0$, since otherwise $A_1$, of degree at most $e$, would vanish at $p$ values of $y$. Let $G=\gcd(A_1,B_1)$ and $Q=G\cdot\Phi$, $\Phi=A(y)+xB(y)$ with $\gcd(A,B)=1$, $B\neq0$, and let $v=\max(\deg A,\deg B)\le e-\deg G$. If $v=0$, then $\Phi=A+Bx$ with constants $A$, $B\ne0$ has at most one zero on $\G$, and $G$ vanishes at no more than $e$ points of $\G$ (their $y$-coordinates are distinct); this is impossible as $p>e+1$. So $v\ge1$ and $\Phi$ is primitive of bidegree $(1,v)$ in the sense of \S\ref{sec:tools}.
+
+The set $E=\G\setminus Z(\Phi)$ is contained in $Z(G)$, so $|E|\le\deg G\le e-v$. By Lemma~\ref{lem:E}(2), applied to $\Phi\in\Pol_{1,v}$, $E\ne\emptyset$ would imply $|E|\ge2e-v+1$. Hence $\G\subseteq Z(\Phi)$.
+
+By Lemma~\ref{lem:C1}(a) with $\G'=\G$, $a'=e$, $b'=v-1$, we get $h(e,v-1)=\min(p,(e+1)v)$. By Lemma~\ref{lem:dual} with $(a,b)=(e,v-1)$, $h(e,v-1)+h(0,e-v+1)\le p$, and $h(0,e-v+1)=e-v+2$ because the points of $\G$ have distinct $y$-coordinates. So $\min(p,(e+1)v)\le p-(e-v+2)=2e+v-1<p$, hence $(e+1)v\le2e+v-1$, i.e.\ $ev\le2e-1$, and $v=1$.
+
+Write $A=a_0+a_1y$, $B=b_0+b_1y$. If $b_1\ne0$, let $y_0=-b_0/b_1$ and let $(x_0,y_0)$ be the point of $\G$ with this $y$-coordinate; then $0=\Phi(x_0,y_0)=A(y_0)$, so $A$ and $B$ have a common root, contradicting $\gcd(A,B)=1$. So $b_1=0$, $b_0\ne0$, and $\G$ lies on the line $b_0x+a_1y+a_0=0$. Thus $f$ is affine.
+\end{proof}
+
+\section{Planes: proof of Theorem~\ref{thm:plane}}\label{sec:plane}
+
+We may assume that $p$ is odd, since a projective plane of order $2$ is Desarguesian. The reduction is the one of~\cite{Ko26}; we repeat it in full. Let $T$ be the group of $(P,\ell)$-elations, of order $p$, with generator $\sigma$. Call the $p$ lines through $P$ other than $\ell$ \emph{vertical}, and let $X$ be the set of vertical lines. The line $B$ meets every vertical line $v$ in an affine point $B\cap v$ (affine means not on $\ell$), and $T$ acts regularly on the $p$ affine points of $v$. So every affine point is $\sigma^y(B\cap v)$ for a unique pair $(v,y)\in X\times\F_p$; we write it as $(v,y)$. Then $\sigma(v,y)=(v,y+1)$.
+
+A line $L\ne\ell$ not through $P$ meets each vertical line in one affine point, so its affine points are $\{(v,\varphi(v)):v\in X\}$ for a function $\varphi\colon X\to\F_p$, and $\sigma^t(L)$ corresponds to $\varphi+t$. As $\sigma$ fixes $\ell$ pointwise, the $p$ lines $\sigma^t(L)$ are all the lines $\ne\ell$ through the point $L\cap\ell$. Fix $v_0\in X$. For each of the $p$ points of $\ell\setminus\{P\}$ choose the line through it with $\varphi(v_0)=0$; this gives functions $\varphi_0,\dots,\varphi_{p-1}$, with $\varphi_0=0$ for the line $B$. Two lines through different points of $\ell\setminus\{P\}$ meet in exactly one affine point, so $\varphi_i-\varphi_j+t$ has exactly one zero for each $t$: $\varphi_i-\varphi_j$ is a bijection $X\to\F_p$ for $i\ne j$. Using the bijection $\varphi_1$ we identify $X$ with $\F_p$; then $\varphi_1=\id$, $v_0=0$, and every $\varphi_i$ is a function $\F_p\to\F_p$ with $\varphi_i(0)=0$. Let $\mathcal F=\{\varphi_0,\dots,\varphi_{p-1}\}$.
+
+Let $g\in H$. It fixes $P$ and $\ell$, so it normalizes $T$: $g\sigma g^{-1}=\sigma^{\theta(g)}$ with $\theta(g)\in\F_p^*$. It fixes every vertical line and every point of $B$, so $g(v,y)=g\sigma^y(B\cap v)=\sigma^{\theta(g)y}g(B\cap v)=(v,\theta(g)y)$. Thus $\theta\colon H\to\F_p^*$ is an injective homomorphism, $C:=\theta(H)$ is the subgroup of $\F_p^*$ of index $k=(p-1)/|H|$, and $g$ maps the line of $\varphi$ to the line of $\theta(g)\varphi$. Hence $\mathcal F$ is closed under multiplication by $C$, and $c\,\id\in\mathcal F$ for $c\in C$.
+
+Let $\varphi\in\mathcal F$, $\varphi\notin\{0\}\cup C\,\id$. Then $\varphi=\varphi-0$ and $\varphi-c\,\id$, $c\in C$, are bijections. If $k=1$ there is no such $\varphi$ (the set $\{0\}\cup C\,\id$ has $p$ elements). If $k=2$, $\varphi$ is affine by Proposition~\ref{prop:k2}; if $k=3$, by Proposition~\ref{prop:k3}; if $k=4$, by Theorem~\ref{thm:4}; if $k\ge5$ and $p>k^{10}$, by Theorem~\ref{thm:G}. As $\varphi(0)=0$, all $p$ functions in $\mathcal F$ are of the form $x\mapsto\lambda x$, with distinct $\lambda$. In the coordinates $(x,y)\in\F_p^2$ the affine lines of $\Pi\setminus\ell$ are $x=\mathrm{const}$ and $y=\lambda x+t$; this is $\AG(2,p)$, and $\Pi\cong\mathrm{PG}(2,p)$. \qed
+
+\section{Computations}\label{sec:comp}
+
+All programs are in the directory \texttt{code}; each run takes at most a few seconds, except where stated.
+
+\emph{Exhaustive search} (\texttt{dlx\_search.cpp}). The sets $\G$ with property~\eqref{P} are the exact covers of the $(e+2)p$ lines with slope in $\cD$ by points, each point covering the $e+2$ lines through it; the program enumerates them by Knuth's dancing links, after normalizing $(0,0)\in\G$ (translation) and $(1,\lambda)\in\G$ with $\lambda$ running over representatives of the $k-1$ cosets of $C$ other than $C$ (multiplication of $y$ by $C$; note $f(1)-f(0)\notin C\cup\{0\}$). With this normalization the affine solutions are the $k-1$ maps $x\mapsto\lambda x$. Results:
+
+\begin{center}\small
+\begin{tabular}{c|l|l}
+$k$ & $p$ & solutions\\\hline
+$3$ & $7,13,19,31$ & affine only\\
+$4$ & $5,13,17,29,37,41$ & affine only\\
+$5$ & $11,31,41$ & affine only\\
+$6$ & $13,19,31$ & $174,\ 119,\ 67$ solutions, of which $5$ affine\\
+$6$ & $37$ & search not completed; non-affine solutions exist
+\end{tabular}
+\end{center}
+For $k=3$ and $k=4$ the table only confirms Proposition~\ref{prop:k3} and Theorem~\ref{thm:4}, which are proved without it; for $k=4$, $p=13$ see also Appendix~\ref{sec:p13}. The rows $k=5$ and $k=6$ are computational results that are not used in any proof. (The search for $k=5$, $p=61$ did not finish in $40$ minutes and was stopped.) An independent program with a different algorithm, published with~\cite{Ko26}, gives the same results for $k=3$ ($p\le79$), $k=4$ ($p\le41$), $k=5$ ($p\le31$) and $k=6$ ($p\le19$).
+
+\begin{remark}\label{rem:six}
+For $k=6$ and $p=13$, $C=\{\pm1\}$, the function with values
+\[(f(0),\dots,f(12))=(0,2,4,6,11,9,12,5,3,1,7,10,8)\]
+is not affine, and $f$, $f-\id$, $f+\id$ are permutations. Examples for $p=19,31,37$ are listed in \texttt{verify\_examples.py}, which checks them directly. So Theorem~\ref{thm:G} needs a condition $p>p_0(k)$ with $p_0(6)\ge37$. We do not know whether there are non-affine examples with $k=6$ for larger $p$, nor whether there are any with $k=5$.
+\end{remark}
+
+\emph{The case $p=13$ of Theorem~\ref{thm:4}} (\texttt{p13\_tree.py}). The program builds the case distinction printed in Appendix~\ref{sec:p13} and then re-checks every line of it with separately written code.
+
+\emph{M\"obius transformations} (\texttt{t1\_moebius\_check.py}, \texttt{t2\_moebius\_check.py}). An earlier version of this paper excluded the configurations of Lemmas~\ref{lem:T1} and~\ref{lem:T2} by Weil's bound for $p\ge101$ and by a search over M\"obius transformations for $53\le p\le97$. The present proofs of these lemmas need neither; the two programs are kept only as an independent test.
+
+\emph{Other checks.} \texttt{thresholds.py} evaluates the inequalities of Remark~\ref{rem:thresholds}; \texttt{lemma\_checks.py} tests the identity~\eqref{eq:L1} on the non-affine examples with $k=6$, $p=13,19$, and the formula of Lemma~\ref{lem:struct} on random examples.
+
+\section{Remarks on prime powers}\label{sec:q}
+
+The theorems of this paper are about prime fields. Over $\F_q$, $q=p^h$, the natural conclusion is that $f$ is additive up to a constant, and the following example shows that the index must then be smaller than $\sqrt q+1$.
+
+\begin{proposition}\label{prop:N}
+Let $r$ be an odd prime power, $q=r^2$, and $C=\F_r^*$, the subgroup of index $r+1$ in $\F_q^*$. For $a\in\F_q\setminus\F_r$ define $f_a\colon\F_q\to\F_q$ by $f_a(x)=ax$ if $x$ is a square and $f_a(x)=a^rx$ if $x$ is a non-square. Then $f_a-c\,\id$ is a permutation of $\F_q$ for every $c\in C\cup\{0\}$, and $f_a$ is not additive.
+\end{proposition}
+\begin{proof}
+Let $c\in\F_r$. Then $(f_a-c\,\id)(x)$ is $(a-c)x$ for squares $x$ and $(a^r-c)x=(a-c)^rx$ for non-squares $x$. Since $r-1$ is even, $(a-c)^{r-1}$ is a non-zero square. So $f_a-c\,\id$ maps the non-zero squares onto $(a-c)$ times the non-zero squares and the non-squares onto $(a-c)$ times the non-squares; it is a bijection. If $f_a$ were additive, then $f_a-a\,\id$ would be additive and zero on all squares; every element of $\F_q$ is a sum of two squares, so $f_a=a\,\id$ and $a^r=a$, contrary to $a\notin\F_r$.
+\end{proof}
+
+The map $f_a$ is multiplication by $a$ in the regular nearfield of order $r^2$. The following is a computational observation which is not proved here and not used anywhere; the programs are in the working notes and not part of \texttt{code}, so it should be read as a report only. For index $k=4$ and $q=9$ an exhaustive search found, apart from the maps which are additive up to a constant, only the maps $x\mapsto f_a(x+t)-f_a(t)$ of Proposition~\ref{prop:N}; for $q=25$ it found only the maps $x\mapsto g(x+t)-g(t)$ with $g(x)=ax^{13}$ or $ax^{17}$ for $a$ in one coset of $C$. So for prime powers the statement of Theorem~\ref{thm:4} fails for $q=9$ (by Proposition~\ref{prop:N}) and, according to this computation, for $q=25$. We also note that the method of this paper does not extend directly. Lemma~\ref{lem:square} holds over $\F_q$ only for those $(t,i)$ for which $\binom{t+i}t\not\equiv0\pmod p$. More seriously, the graph of an additive non-linear map is a curve of degree at least $p$, which contains all of $\G$; so the analogue of Lemma~\ref{lem:X} must fail for curves of such degrees, and Weil's bound gives nothing there when $h\ge2$. Whether for $k<\sqrt q+1$ and $q$ large in terms of $k$ every $f$ as above is additive up to a constant is open.
+
+\section{Related work and status}\label{sec:related}
+
+\emph{Directions.} A function $f$ as in Theorem~\ref{thm:G} determines at most $(k-1)e$ directions. The theorems of R\'edei--Megyesi~\cite{Re70}, Lov\'asz--Schrijver~\cite{LS81} and G\'acs~\cite{Ga03} classify the point sets determining at most $2(p-1)/3$ directions, which covers $k\le3$; beyond that no classification is known, and examples of Megyesi type exist. Theorems~\ref{thm:G} and~\ref{thm:4} do not bound the number of directions; they use which directions are missing.
+
+\emph{Ball and G\'acs.} In~\cite{BG09}, for a function $f$ on $\F_p$, $M(f)$ is the number of $c$ for which $f+c\,\id$ is a permutation and $I(f)=\min\{i+j:\sum_xx^jf(x)^i\ne0\}$; if $f$ is not linear then $I(f)\ge M(f)+1$. Under some standing assumptions (among them that $I(f)$ is larger than about $2\sqrt p$ and that $t\le\sqrt{p-1}$), they prove~\cite[Theorem~2.4]{BG09} that if $I(f)>(p-1-2\varepsilon)/t+t-2+\varepsilon$ for an integer $t$ ($\varepsilon\in\{0,1\}$ the parity of $I(f)+1$), then every line meets the graph of $f$ in at most $t-1$ or in at least $I(f)+3-t$ points, and conjecture~\cite[Conjecture~2.5]{BG09} that under the same hypothesis the graph is contained in an algebraic curve of degree $t-1$. They prove the conjecture for $t=2,3$. For $f$ as in Theorem~\ref{thm:G}, $M(f)\ge e+1$ and so $I(f)\ge e+2$, and the hypothesis holds with $t=k+1$ as soon as $p-1>k(k+1)(k-2)$. Proposition~\ref{prop:S} is a partial result in the direction of the conjecture for these $f$: a curve of bidegree $(\alpha,s)$ with $\alpha+s\le k$ (so of degree at most $k$) contains more than half of the graph, and all but fewer than $2k^2$ points if $\alpha+s=k$. Its proof follows the same idea as~\cite{BG09} (a space of polynomials which is isotropic for $\sum_{P\in\G}g(P)g'(P)$ has dimension at most $p/2$), with the square of Lemma~\ref{lem:square} in place of their triangle. For these $f$ and $p>k^{10}$, Theorem~\ref{thm:G} shows that the conclusion of the conjecture holds, since the graph is a line. For $k=4$ the hypothesis of~\cite[Theorem~2.4]{BG09} with $t=4$ does not follow from $I(f)\ge e+2$, and we see no way to obtain Theorem~\ref{thm:4} from~\cite{BG09}. For $k=3$ we have $M(f)\ge(p+2)/3$, and \cite[Corollary~3.3]{BG09} states that the graph then lies in the union of two lines; this is the theorem of~\cite{Ga03} in the form in which~\cite{Ko26} used it. Proposition~\ref{prop:k3} does not use these results.
+
+\emph{Slopes in subgroups and cosets.} Carlitz~\cite{Ca60} and McConnel~\cite{Mc63} determined the functions all of whose slopes lie \emph{in} a proper subgroup of $\F_q^*$; see Yip~\cite{Yi25} for a strengthening and Xiong and Yip~\cite{XY26} for slopes in a union of cosets, under the assumption that at most $(q+1)/2$ directions are determined. In Theorem~\ref{thm:G} the slopes lie in the $k-1$ cosets other than $C$, and the number of directions may exceed $(p+1)/2$, so these results do not apply. In the language of~\cite{Yi24}, Theorem~\ref{thm:G} says that the graphs with property~\eqref{P} — cliques of size $p$ in a Cayley graph on $\F_p^2$ of Peisert type whose connection set consists of the lines through the origin with slope in $\cD$ — are lines.
+
+\emph{What is proved by hand, what is computed, and what is cited.}
+\begin{itemize}
+\item \emph{Theorem~\ref{thm:4}} ($k=4$, all $p$). For $p\ne13$ the proof uses no computer. It uses one result from the literature: Weil's bound in the form of Lemma~\ref{lem:W}, once, for the quadratic character and a polynomial of degree at most $4$ (case II-a, $w=2$, of Proposition~\ref{prop:two}); Lemma~\ref{lem:W} is derived in \S\ref{sec:prelim} from~\cite[Theorem~1]{Pe69}, which we read in the original. For $p=13$ the proof is the case distinction of Appendix~\ref{sec:p13}; it was found by a program, it has $52$ cases, and each case can be checked by hand. The exhaustive searches of \S\ref{sec:comp} confirm the theorem for $p\le41$ but are not part of the proof.
+\item \emph{Propositions~\ref{prop:k2} and~\ref{prop:k3}} ($k=2,3$, all $p$): by hand, self-contained.
+\item \emph{Theorem~\ref{thm:G}} ($k\ge3$, $p>k^{10}$): by hand, using~\cite[Theorem~1]{Pe69} (Theorem~\ref{thm:weil}), the Hasse--Weil bound and Castelnuovo's inequality. For the last two we cite~\cite{St09}, which we could not consult: the number of the Hasse--Weil bound (Theorem~5.2.3) was confirmed from the publisher's abstract of Chapter~5, and the number and statement of Castelnuovo's inequality (Theorem~3.11.3) only from other papers quoting them. Both are standard results.
+\item \emph{Theorem~\ref{thm:plane}}: follows by hand from the above; it does not depend on~\cite{Re70}, \cite{Ga03}, \cite{Ko26}, \cite{Os57} or~\cite{Ev89}.
+\item \emph{Computational statements, not used in proofs}: the rows $k=5,6$ of the table in \S\ref{sec:comp} and Remark~\ref{rem:six} (the examples there are verified directly), the numbers in Remark~\ref{rem:thresholds}, and the observation on $q=9,25$ in \S\ref{sec:q}.
+\end{itemize}
+
+\emph{How the text was checked.} The proofs were derived by AI in working notes, and Lemmas~\ref{lem:L}, \ref{lem:H}, \ref{lem:X}, \ref{lem:struct}, Proposition~\ref{prop:S}, Theorem~\ref{thm:G} (from their statements only) and the first proof of Theorem~\ref{thm:4} were then re-derived independently by a second AI run. A first version of the text was written by a third run and checked line by line by a fourth, which also tested the statements with independently written programs (\texttt{code/recheck}). In that version Theorem~\ref{thm:4} depended on an exhaustive search for $p\le41$ and on a search over M\"obius transformations for $53\le p\le97$, and Theorem~\ref{thm:plane} for $k\le3$ depended on~\cite{Re70} and, through~\cite{Ko26}, on~\cite{Ga03}. The present version was written by a fifth run, which replaced these dependencies: Lemma~\ref{lem:E}, the new proofs of Lemmas~\ref{lem:T1} and~\ref{lem:T2}, Propositions~\ref{prop:k2} and~\ref{prop:k3}, the case $p=5$, and the extension of \S\S\ref{sec:tools}--\ref{sec:two} from $p\ge53$ to $p\ge17$ are new in this version. Lemma~\ref{lem:E}, Lemmas~\ref{lem:T1} and~\ref{lem:T2} and Propositions~\ref{prop:k2} and~\ref{prop:k3} were proved again by separate AI runs which were given only the statements (they found proofs, in part different from the ones printed here, and no counterexamples in small cases), and the validity of Lemmas~\ref{lem:A}, \ref{lem:B} and Proposition~\ref{prop:two} for $e=4,7,9,10$ and $e\ge13$ was checked step by step by another run. Finally, two further runs were given only the statements of the paper (definitions, lemmas, propositions, theorems and the quoted external results, extracted by a separate run) and proved all of them again before reading the proofs printed here: one for the first version of the text, one for the parts that are new in this version, including all rows of Appendix~\ref{sec:p13}. They then compared their proofs with the text line by line and found no error. Theorem~\ref{thm:G} has been formalized in Lean~4 with Mathlib (directory \texttt{lean}; no \texttt{sorry}, standard axioms only) relative to two explicit hypotheses: Weil's bound for character sums of polynomials~\cite[Theorem~5.41]{LN97} over $\F_p$, and a statement on character sums along an absolutely irreducible curve which combines Theorem~\ref{thm:weil}, Castelnuovo's inequality and the facts on places used in the first part of the proof of Lemma~\ref{lem:X}; that part of Lemma~\ref{lem:X} is therefore not machine-checked. Theorems~\ref{thm:4} and~\ref{thm:plane} are not formalized. No human has refereed the paper.
+
+\emph{Literature.} We searched for Theorems~\ref{thm:G} and~\ref{thm:4}, Lemma~\ref{lem:L} and Proposition~\ref{prop:S} in the literature and did not find them; the search did not include MathSciNet. Of the cited works, \cite{BG09} (in the preprint version of 10 November 2008, whose numbering we use; the number of Theorem~2.4 agrees with the journal version according to~\cite{DB14}, the numbers of Conjecture~2.5 and Corollary~3.3 were seen in the preprint only), \cite{Pe69} (Russian original) and \cite{XY26} were read in full. For~\cite{Ga03}, \cite{LS81}, \cite{Re70}, \cite{Ca60}, \cite{Mc63}, \cite{Ev89}, \cite{Os57}, \cite{LN97} and~\cite{St09} we saw only bibliographic records, abstracts, or statements quoted in other papers; apart from~\cite{St09} (see above), no proof in this paper depends on them.
+
+\appendix
+\section{Index four, $p=13$}\label{sec:p13}
+
+Let $p=13$ and $k=4$; then $e=3$, $C=\{1,3,9\}$ and $\cD=\{0,1,3,9,\infty\}$. Let $\G$ have property~\eqref{P}. We show that $\G$ is a line.
+
+\emph{Normalization.} After a translation $(0,0)\in\G$. Let $(1,\lambda)$ be the point of $\G$ with $x$-coordinate $1$; then $\lambda\notin C\cup\{0\}$. The cosets of $C$ other than $C$ are $\{2,6,5\}$, $\{4,12,10\}$ and $\{7,8,11\}$, so after a map $(x,y)\mapsto(x,\gamma y)$, $\gamma\in C$, we have $\lambda\in\{2,4,7\}$. If $\lambda=7$, apply $(x,y)\mapsto(2y,2x)$, which preserves property~\eqref{P}, fixes $(0,0)$ and maps $(1,7)$ to $(14,2)=(1,2)$. So we may assume $(0,0),(1,\lambda)\in\G$ with $\lambda\in\{2,4\}$. All these maps send lines to lines.
+
+\emph{The case distinction.} Call a point \emph{allowed} with respect to a set $\Sigma$ of points if for every $P'\in\Sigma$ the line joining it to $P'$ has slope outside $\cD$. If $\Sigma\subseteq\G$ and $\ell$ is a line with slope in $\cD$, then the unique point of $\G\cap\ell$ is in $\Sigma$ or is allowed with respect to $\Sigma$. Each row of the lists below belongs to a set $\Sigma$, consisting of $(0,0)$, $(1,\lambda)$ and the points marked with ``$+$'' in this row and in the rows above it of smaller indentation (the last such row for each indentation level). The row names a line $\ell$ with slope in $\cD$ that contains no point of $\Sigma$, followed by the list of \emph{all} points of $\ell$ that are allowed with respect to $\Sigma$; the rows directly below it, indented one step further, treat these points one by one. If the list is empty (``none''), $\Sigma\subseteq\G$ is impossible. To check a row one goes through the $13$ points of $\ell$. In each of the two cases exactly one branch survives, and it gives the line $y=\lambda x$. The lists were produced by the program \texttt{code/p13\_tree.py}, which also re-checks them.
+
+% lam = 2: 26 nodes
+\noindent\emph{The case $\lambda=2$.}\par
+{\footnotesize\begin{flushleft}
+\hspace*{0.0em}$y-3x=5$: $(5,7)$, $(6,10)$, $(8,3)$, $(9,6)$, $(10,9)$.\\
+\hspace*{1.2em}$+(5,7)$: $y=4$: $(8,4)$, $(11,4)$.\\
+\hspace*{2.4em}$+(8,4)$: $y=3$: $(11,3)$.\\
+\hspace*{3.6em}$+(11,3)$: $y-9x=11$: none.\\
+\hspace*{2.4em}$+(11,4)$: $y-x=5$: none.\\
+\hspace*{1.2em}$+(6,10)$: $y=3$: $(5,3)$, $(7,3)$.\\
+\hspace*{2.4em}$+(5,3)$: $y=11$: none.\\
+\hspace*{2.4em}$+(7,3)$: $x=10$: $(10,8)$.\\
+\hspace*{3.6em}$+(10,8)$: $y-x=3$: none.\\
+\hspace*{1.2em}$+(8,3)$: $y=4$: $(2,4)$, $(5,4)$.\\
+\hspace*{2.4em}$+(2,4)$: $y-3x=1$: $(12,11)$.\\
+\hspace*{3.6em}$+(12,11)$: $x=6$: $(6,12)$.\\
+\hspace*{4.8em}$+(6,12)$: $x=3$: $(3,6)$.\\
+\hspace*{6.0em}$+(3,6)$: $x=5$: $(5,10)$.\\
+\hspace*{7.2em}$+(5,10)$: $x=4$: $(4,8)$.\\
+\hspace*{8.4em}$+(4,8)$: $x=7$: $(7,1)$.\\
+\hspace*{9.6em}$+(7,1)$: $x=9$: $(9,5)$.\\
+\hspace*{10.8em}$+(9,5)$: $x=10$: $(10,7)$.\\
+\hspace*{12.0em}$+(10,7)$: $x=11$: $(11,9)$.\\
+\hspace*{13.2em}$+(11,9)$: all 13 points chosen; $\G=\{y=2x\}$.\\
+\hspace*{2.4em}$+(5,4)$: $y=10$: none.\\
+\hspace*{1.2em}$+(9,6)$: $y-3x=7$: $(6,12)$.\\
+\hspace*{2.4em}$+(6,12)$: $x=8$: none.\\
+\hspace*{1.2em}$+(10,9)$: $x=11$: $(11,3)$, $(11,4)$.\\
+\hspace*{2.4em}$+(11,3)$: $x=6$: none.\\
+\hspace*{2.4em}$+(11,4)$: $y=11$: none.\\
+\end{flushleft}}
+% lam = 4: 26 nodes
+\noindent\emph{The case $\lambda=4$.}\par
+{\footnotesize\begin{flushleft}
+\hspace*{0.0em}$y-9x=10$: $(3,11)$, $(6,12)$, $(10,9)$, $(11,5)$, $(12,1)$.\\
+\hspace*{1.2em}$+(3,11)$: $y=7$: $(5,7)$, $(9,7)$.\\
+\hspace*{2.4em}$+(5,7)$: $x=6$: none.\\
+\hspace*{2.4em}$+(9,7)$: $y-3x=5$: none.\\
+\hspace*{1.2em}$+(6,12)$: $x=5$: $(5,7)$, $(5,10)$.\\
+\hspace*{2.4em}$+(5,7)$: $y=11$: none.\\
+\hspace*{2.4em}$+(5,10)$: $y-x=2$: none.\\
+\hspace*{1.2em}$+(10,9)$: $x=11$: $(11,2)$, $(11,6)$.\\
+\hspace*{2.4em}$+(11,2)$: $y-9x=12$: $(6,1)$.\\
+\hspace*{3.6em}$+(6,1)$: $y-9x=5$: none.\\
+\hspace*{2.4em}$+(11,6)$: $y-3x=7$: none.\\
+\hspace*{1.2em}$+(11,5)$: $y-9x=2$: $(10,1)$.\\
+\hspace*{2.4em}$+(10,1)$: $x=12$: $(12,9)$.\\
+\hspace*{3.6em}$+(12,9)$: $y-x=1$: $(9,10)$.\\
+\hspace*{4.8em}$+(9,10)$: $x=5$: $(5,7)$.\\
+\hspace*{6.0em}$+(5,7)$: $x=2$: $(2,8)$.\\
+\hspace*{7.2em}$+(2,8)$: $x=3$: $(3,12)$.\\
+\hspace*{8.4em}$+(3,12)$: $x=4$: $(4,3)$.\\
+\hspace*{9.6em}$+(4,3)$: $x=6$: $(6,11)$.\\
+\hspace*{10.8em}$+(6,11)$: $x=7$: $(7,2)$.\\
+\hspace*{12.0em}$+(7,2)$: $x=8$: $(8,6)$.\\
+\hspace*{13.2em}$+(8,6)$: all 13 points chosen; $\G=\{y=4x\}$.\\
+\hspace*{1.2em}$+(12,1)$: $y=5$: $(7,5)$, $(8,5)$.\\
+\hspace*{2.4em}$+(7,5)$: $y-9x=12$: $(10,11)$.\\
+\hspace*{3.6em}$+(10,11)$: $y-9x=5$: none.\\
+\hspace*{2.4em}$+(8,5)$: $y-x=8$: none.\\
+\end{flushleft}}
+
+{\small\begin{thebibliography}{99}
+\bibitem{BG09} S.~Ball and A.~G\'acs, \emph{On the graph of a function over a prime field whose small powers have bounded degree}, European J.\ Combin.\ 30 (2009), 1575--1584.
+\bibitem{Ca60} L.~Carlitz, \emph{A theorem on permutations in a finite field}, Proc.\ Amer.\ Math.\ Soc.\ 11 (1960), 456--459.
+\bibitem{DB14} J.~De~Beule, \emph{Direction problems in affine spaces}, in: Galois Geometries and Applications, Springer, 2014; arXiv:1409.6960.
+\bibitem{Ev89} A.~B.~Evans, \emph{On planes of prime order with translations and homologies}, J.\ Geom.\ 34 (1989), 36--41.
+\bibitem{Ga03} A.~G\'acs, \emph{On a generalization of R\'edei's theorem}, Combinatorica 23 (2003), 585--598.
+\bibitem{Ko26} Y.~Kobayashi, \emph{Planes of prime order with a transitivity and a homology group of index three}, 2026, \url{https://github.com/yudaikobayashi/prime-order-planes-homology-index-3}.
+\bibitem{LN97} R.~Lidl and H.~Niederreiter, \emph{Finite Fields}, 2nd ed., Cambridge University Press, 1997.
+\bibitem{LS81} L.~Lov\'asz and A.~Schrijver, \emph{Remarks on a theorem of R\'edei}, Studia Sci.\ Math.\ Hungar.\ 16 (1981), 449--454.
+\bibitem{Mc63} R.~McConnel, \emph{Pseudo-ordered polynomials over a finite field}, Acta Arith.\ 8 (1963), 127--151.
+\bibitem{Os57} T.~G.~Ostrom, \emph{Transitivities in projective planes}, Canad.\ J.\ Math.\ 9 (1957), 389--399; correction, ibid.\ 10 (1958), 507--512.
+\bibitem{Pe69} G.~I.~Perel'muter, \emph{Estimation of a sum along an algebraic curve}, Mat.\ Zametki 5 (1969), 373--380 (Russian); English translation: Math.\ Notes 5 (1969), 223--227.
+\bibitem{Re70} L.~R\'edei, \emph{L\"uckenhafte Polynome \"uber endlichen K\"orpern}, Birkh\"auser, Basel, 1970.
+\bibitem{St09} H.~Stichtenoth, \emph{Algebraic Function Fields and Codes}, 2nd ed., Graduate Texts in Mathematics 254, Springer, 2009.
+\bibitem{XY26} M.~Xiong and C.~H.~Yip, \emph{Extensions of the Carlitz--McConnel and Blokhuis--Sziklai theorems for unions of cyclotomic classes}, Bull.\ Lond.\ Math.\ Soc.\ 58 (2026), Paper No.\ e70553; arXiv:2604.04126.
+\bibitem{Yi24} C.~H.~Yip, \emph{Erd\H{o}s--Ko--Rado theorem in Peisert-type graphs}, Canad.\ Math.\ Bull.\ 67 (2024), 176--187; arXiv:2302.00745.
+\bibitem{Yi25} C.~H.~Yip, \emph{A strengthening of McConnel's theorem on permutations over finite fields}, Canad.\ Math.\ Bull.\ 68 (2025), 213--218; arXiv:2407.21362.
+\end{thebibliography}}
+\end{document}
