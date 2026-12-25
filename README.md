@@ -9,11 +9,16 @@ Notation: p is a prime, k divides p−1, C is the subgroup of index k in F_p^*, 
 **Theorem 3.** Let Π be a projective plane of prime order p that is (P,ℓ)-transitive for a point P on a line ℓ, and let H be a group
 of homologies with centre P and axis B (P ∉ B), k = (p−1)/|H|. If k ≤ 4, or p > k^10, then Π is Desarguesian.
 
-For k = 2 and k = 3 the statement of Theorem 1 holds for all p (Propositions 27 and 28; known results, proved here again in a
+For k = 2 and k = 3 the statement of Theorem 1 holds for all p (Propositions 28 and 29; known results, proved here again in a
 few lines each). For k = 6 Theorem 1 fails for p = 13, 19, 31, 37 (explicit non-affine f). For k = 5 nothing is known for
 61 ≤ p < 5^10.
 
-Paper: [`paper/main.pdf`](paper/main.pdf) (21 pages). Lean 4 formalization of Theorem 1: [`lean/`](lean/) (see below).
+**Proposition 31 (no Weil bound).** Let k ≥ 3 and (p−1)/k ≥ 5k² + 4k + 1. Then the whole graph of f lies on a curve Φ = 0 with
+deg_x Φ + deg_y Φ ≤ k, and on the union of at most k/2 absolutely irreducible curves of this kind. (This is the conclusion of a
+conjecture of Ball and Gács for these f.)
+
+Paper: [`paper/main.pdf`](paper/main.pdf) (24 pages). Lean 4 formalization: [`lean/`](lean/) (Theorem 2 and Theorem 3 for k ≤ 4
+without hypotheses; Theorem 1 relative to two forms of Weil's bound; see below).
 
 > Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.
 
@@ -27,46 +32,63 @@ Paper: [`paper/main.pdf`](paper/main.pdf) (21 pages). Lean 4 formalization of Th
    These use Weil's bound, on the line (Lidl–Niederreiter Theorem 5.41) and on curves (Perel'muter 1969).
 4. Steps 2 and 3 are incompatible for p > k^10.
 
+Only step 3 uses Weil's bound, and only Theorem 1 depends on it. Section 9 (Lemma 30, Proposition 31) repeats step 2 on the
+points left over, with weights, and puts the whole graph on a curve of degree ≤ k without character sums; what then remains for
+Theorem 1 is to exclude low-degree curves other than lines (Remark 32), and for that we only have step 3.
+
 Index 4 is done separately (Section 7): for p ≥ 17 the graph is reduced to "two lines" or "a line and a hyperbola", and both
-are excluded by short algebraic arguments (Lemma 24: a curve of bidegree (α, β) that does not contain the graph misses at least
-2e − α − β + 2 of its points, e = (p−1)/k; then Newton's identities and binomial coefficients mod p). p = 5 is two lines of
+are excluded by short algebraic arguments (Lemma 25: a curve of bidegree (α, β) that does not contain the graph misses at least
+2e − α − β + 2 of its points, e = (p−1)/k; then Newton's identities and binomial coefficients mod p). The one place where an earlier version used Weil's bound (a curve
+of bidegree (2,2)) is now Lemma 23: for p ≥ 17, a polynomial of degree ≤ 4 whose values on F_p are all squares is a constant times
+a square; the proof is ten lines of polynomial algebra (compare Δ^((p+1)/2) with Δ + (x^p − x)Δ'/2 modulo (x^p − x)²). p = 5 is two lines of
 proof. p = 13 is a case distinction with 52 cases, printed in Appendix A.
 
 ## Status: what is proved by hand, what is computed, what is cited
 
-- **Theorem 2 (k = 4, all p).** No computer for p ≠ 13. One cited result: Weil's bound for the quadratic character of a
-  polynomial of degree ≤ 4 (Lemma 8, derived in the paper from Perel'muter 1969, which was read in the original); it is used once.
+- **Theorem 2 (k = 4, all p).** No computer for p ≠ 13, and **no cited result**: the proof is elementary and self-contained
+  (Weil's bound is no longer used; Lemma 23 replaces it).
   For p = 13 the proof is the list of 52 cases in Appendix A. The list was found by a program (`code/p13_tree.py`), but every
   row can be checked by hand (13 points of a line against at most 12 chosen points). The exhaustive searches for p ≤ 41 and the
   Möbius-transformation searches of the earlier version are no longer part of the proof; they remain as independent confirmation.
-- **k = 2 and k = 3 (Propositions 27, 28), all p.** By hand, self-contained. No dependence on Rédei–Megyesi, Gács 2003 or the
-  earlier index-3 paper.
-- **Theorem 3 (planes).** By hand from the above for k ≤ 4 (and from Theorem 1 for p > k^10). It no longer depends on any
-  unread reference.
-- **Theorem 1 (k ≥ 3, p > k^10).** By hand, using Perel'muter's theorem (read), the Hasse–Weil bound and Castelnuovo's
+- **k = 2 and k = 3 (Propositions 28, 29), all p.** By hand, self-contained. No dependence on Rédei–Megyesi, Gács 2003 or the
+  earlier index-3 paper ([prime-order-planes-homology-index-3](https://github.com/yudaikobayashi/prime-order-planes-homology-index-3)).
+- **Theorem 3 (planes).** By hand from the above; for k ≤ 4 it uses no cited result at all, for k ≥ 5 it depends on Weil's
+  bound through Theorem 1.
+- **Proposition 31 (whole graph on a curve of degree ≤ k).** By hand, self-contained.
+- **Theorem 1 (k ≥ 3, p > k^10).** The only result that depends on Weil's bound (Lemmas 10, 12: character sums of rational
+  functions on the line; Lemma 13: character sums along a curve). Formalized in Lean 4 relative to exactly these two inputs
+  (`lean/STATUS.md`). By hand, using Perel'muter's theorem (read), the Hasse–Weil bound and Castelnuovo's
   inequality. The last two are cited from Stichtenoth's book, which was not consulted: the number of the Hasse–Weil bound
   (Theorem 5.2.3) was confirmed from the publisher's abstract of Chapter 5; the number and statement of Castelnuovo's inequality
   (Theorem 3.11.3) only from three papers quoting them. Both are standard.
-- **Computed, not used in any proof:** the search results for k = 5, 6 (Section 10; the non-affine examples for k = 6 are
-  verified directly), the floating-point thresholds of Remark 18, and the observation on q = 9, 25 in Section 11 (programs not
+- **Computed, not used in any proof:** the search results for k = 5, 6 (Section 11; the non-affine examples for k = 6 are
+  verified directly), the floating-point thresholds of Remark 18, and the observation on q = 9, 25 in Section 12 (programs not
   included; marked as a report in the paper).
 - **Literature.** Read in full: Ball–Gács (preprint of 10 Nov 2008; the journal data and the number of Theorem 2.4 were confirmed,
   the numbers of Conjecture 2.5 and Corollary 3.3 only in the preprint), Perel'muter 1969 (Russian original), Xiong–Yip
   (arXiv:2604.04126). Not read (records, abstracts or quotations only, and not used in proofs): Gács 2003, Lovász–Schrijver 1981,
   Rédei 1970, Carlitz 1960, McConnel 1963, Evans 1989, Ostrom 1957, Lidl–Niederreiter, Stichtenoth (see above).
-- **Checking.** Not peer reviewed. The new arguments of this version (Lemma 24, Lemmas 25 and 26, Propositions 27 and 28) were
+- **Checking.** Not peer reviewed. The new arguments of this version (Lemma 25, Lemmas 26 and 27, Propositions 28 and 29) were
   proved again by separate AI runs that were given only the statements; the extension of Section 7 from p ≥ 53 to p ≥ 17 was
   checked step by step by another run; the finished text of the new parts was then read line by line by a further run, which
-  found one gap in the proof of Lemma 25 (now repaired) and re-derived all 52 rows of Appendix A with its own program.
+  found one gap in the proof of Lemma 26 (now repaired) and re-derived all 52 rows of Appendix A with its own program.
+  The statements added last (Lemma 23, Lemma 25(3), Lemma 30, Proposition 31) were each proved again by a separate run given
+  only the statement, with numerical tests (all polynomials of degree ≤ 4 for p = 17, 19, 23; Lemma 25 on the non-affine
+  examples with k = 6); the printed proofs of these four were then read line by line by a further run, which found no error.
   Finally, two further runs were given only the statements (extracted by a separate run), proved all of them again before
-  reading the printed proofs, and then compared line by line: one for the first version of the text, one for the new parts
-  including all rows of Appendix A. They found no error.
-- **Lean.** Theorem 1 is formalized in Lean 4 with Mathlib (`lean/`, about 6,750 lines, no `sorry`, standard axioms only)
-  relative to two explicit hypotheses: `WeilPoly` (Lidl–Niederreiter Theorem 5.41 over F_p) and `CurveWeil` (character sums
-  along an absolutely irreducible curve: Perel'muter's theorem with the Hasse–Weil bound, Castelnuovo's inequality and the
-  facts on places used in the first part of the proof of Lemma 13). `CurveWeil` is larger than Theorem 9 of the paper, so
-  that part of Lemma 13 is not machine-checked. Theorems 2 and 3 are not formalized. Details: [`lean/STATUS.md`](lean/STATUS.md);
-  remarks on the paper made during the formalization: [`lean/FINDINGS.md`](lean/FINDINGS.md).
+  reading the printed proofs, and then compared line by line: one for the first version of the text, one for the parts added
+  later including all rows of Appendix A. They found no error.
+- **Lean 4 (Mathlib), no `sorry`, standard axioms only** (`lean/`, about 13,600 lines; details in [`lean/STATUS.md`](lean/STATUS.md)):
+  - **Theorem 2, Propositions 28 and 29, and Theorem 3 for k ≤ 4 are machine-checked without any hypothesis**
+    (`IndexK.theorem2`, `propK2`, `propK3`, `theorem3_small`). Theorem 3 is stated with Mathlib's
+    `Configuration.ProjectivePlane` and concludes with an incidence-preserving bijection onto PG(2,p). The case p = 13 is the
+    table of Appendix A, checked by kernel evaluation.
+  - **Theorem 1 (and Theorem 3 for k ≥ 5) is machine-checked relative to two explicit hypotheses**: `WeilPoly`
+    (Lidl–Niederreiter Theorem 5.41 over F_p) and `CurveWeil` (character sums along an absolutely irreducible curve:
+    Perel'muter's theorem with the Hasse–Weil bound, Castelnuovo's inequality and the facts on places used in the first part
+    of the proof of Lemma 13). `CurveWeil` is larger than Theorem 9 of the paper, so that part of Lemma 13 is not machine-checked.
+  - Not formalized: Lemma 25(3), Lemma 30, Proposition 31 (Section 9).
+  - Remarks on the paper made during the formalization (steps left implicit, hypotheses not needed): [`lean/FINDINGS.md`](lean/FINDINGS.md).
 - We did not find Theorems 1 and 2 in the literature; the search did not include MathSciNet.
 
 ## Reproducing the computations
