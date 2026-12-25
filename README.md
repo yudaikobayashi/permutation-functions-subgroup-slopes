@@ -17,8 +17,8 @@ few lines each). For k = 6 Theorem 1 fails for p = 13, 19, 31, 37 (explicit non-
 deg_x Φ + deg_y Φ ≤ k, and on the union of at most k/2 absolutely irreducible curves of this kind. (This is the conclusion of a
 conjecture of Ball and Gács for these f.)
 
-Paper: [`paper/main.pdf`](paper/main.pdf) (24 pages). Lean 4 formalization: [`lean/`](lean/) (Theorem 2 and Theorem 3 for k ≤ 4
-without hypotheses; Theorem 1 relative to one statement on character sums along curves; see below).
+Paper: [`paper/main.pdf`](paper/main.pdf) (27 pages). Lean 4 formalization: [`lean/`](lean/) (Theorems 1, 2 and 3 are
+machine-checked without hypotheses; the proof of Theorem 1 uses two external libraries; see below).
 
 > Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.
 
@@ -28,11 +28,12 @@ without hypotheses; Theorem 1 relative to one statement on character sums along 
    follows from the number of missing directions).
 2. From this, more than half of the graph of f lies on a curve of bidegree (α, β) with α + β ≤ k (Proposition 17).
 3. A line not containing the graph meets it in fewer than 2k²√p + 4k² points (Lemma 10); a hyperbola in fewer than (4k²+4k)√p
-   points (Lemma 12); any other absolutely irreducible curve of small bidegree in about (k−1)²·2αβ·√p points (Lemma 13).
-   These use Weil's bound, on the line (Lidl–Niederreiter Theorem 5.41) and on curves (Perel'muter 1969).
+   points (Lemma 12); any other absolutely irreducible curve of bidegree (α, β), α + β ≤ k, in at most (k⁴−1)√p points (Lemma 13).
+   Lemmas 10 and 12 use Weil's bound for character sums on the line (Lidl–Niederreiter Theorem 5.41); Lemma 13 uses the
+   Hasse–Weil bound for the function field of the curve and of two Kummer extensions of it.
 4. Steps 2 and 3 are incompatible for p > k^10.
 
-Only step 3 uses Weil's bound, and only Theorem 1 depends on it. Section 9 (Lemma 30, Proposition 31) repeats step 2 on the
+Only step 3 uses these bounds, and only Theorem 1 depends on them. Section 9 (Lemma 30, Proposition 31) repeats step 2 on the
 points left over, with weights, and puts the whole graph on a curve of degree ≤ k without character sums; what then remains for
 Theorem 1 is to exclude low-degree curves other than lines (Remark 32), and for that we only have step 3.
 
@@ -52,15 +53,16 @@ proof. p = 13 is a case distinction with 52 cases, printed in Appendix A.
   Möbius-transformation searches of the earlier version are no longer part of the proof; they remain as independent confirmation.
 - **k = 2 and k = 3 (Propositions 28, 29), all p.** By hand, self-contained. No dependence on Rédei–Megyesi, Gács 2003 or the
   earlier index-3 paper ([prime-order-planes-homology-index-3](https://github.com/yudaikobayashi/prime-order-planes-homology-index-3)).
-- **Theorem 3 (planes).** By hand from the above; for k ≤ 4 it uses no cited result at all, for k ≥ 5 it depends on Weil's
-  bound through Theorem 1.
+- **Theorem 3 (planes).** By hand from the above; for k ≤ 4 it uses no cited result at all, for k ≥ 5 it depends on the cited
+  theorems through Theorem 1.
 - **Proposition 31 (whole graph on a curve of degree ≤ k).** By hand, self-contained.
-- **Theorem 1 (k ≥ 3, p > k^10).** The only result that depends on Weil's bound (Lemmas 10, 12: character sums of rational
-  functions on the line; Lemma 13: character sums along a curve). Formalized in Lean 4: the bound on the line is proved there, the one along curves is a hypothesis
-  (`lean/STATUS.md`). By hand, using Perel'muter's theorem (read), the Hasse–Weil bound and Castelnuovo's
-  inequality. The last two are cited from Stichtenoth's book, which was not consulted: the number of the Hasse–Weil bound
-  (Theorem 5.2.3) was confirmed from the publisher's abstract of Chapter 5; the number and statement of Castelnuovo's inequality
-  (Theorem 3.11.3) only from three papers quoting them. Both are standard.
+- **Theorem 1 (k ≥ 3, p > k^10).** The only result that depends on cited theorems: Weil's bound on the line (Lemmas 10, 12),
+  and for Lemma 13 the Hasse–Weil bound, the genus formula for Kummer extensions and Riemann's inequality
+  g ≤ (α−1)(β−1). Proved by hand and formalized in Lean 4 without hypothesis (`lean/STATUS.md`); in Lean the cited theorems
+  are not assumed but taken from libraries, see below. The three results on function fields are cited from Stichtenoth's book,
+  which was not consulted: the numbers were taken from papers quoting them and from the publisher's abstract, and the
+  statements agree with those of the Lean libraries. An earlier version proved Lemma 13 from Perel'muter's theorem, with a
+  better constant; that bound is now Remark 14(b) and is not used.
 - **Computed, not used in any proof:** the search results for k = 5, 6 (Section 11; the non-affine examples for k = 6 are
   verified directly), the floating-point thresholds of Remark 18, and the observation on q = 9, 25 in Section 12 (programs not
   included; marked as a report in the paper).
@@ -78,24 +80,24 @@ proof. p = 13 is a case distinction with 52 cases, printed in Appendix A.
   Finally, two further runs were given only the statements (extracted by a separate run), proved all of them again before
   reading the printed proofs, and then compared line by line: one for the first version of the text, one for the parts added
   later including all rows of Appendix A. They found no error.
-- **Lean 4 (Mathlib), no `sorry`, standard axioms only** (`lean/`, about 15,600 lines; details in [`lean/STATUS.md`](lean/STATUS.md)):
+- **Lean 4, no `sorry`, standard axioms only** (`lean/`, about 19,000 lines; details in [`lean/STATUS.md`](lean/STATUS.md)):
   - **Theorem 2, Propositions 28 and 29, and Theorem 3 for k ≤ 4 are machine-checked without any hypothesis**
     (`IndexK.theorem2`, `propK2`, `propK3`, `theorem3_small`). Theorem 3 is stated with Mathlib's
     `Configuration.ProjectivePlane` and concludes with an incidence-preserving bijection onto PG(2,p). The case p = 13 is the
     table of Appendix A, checked by kernel evaluation.
-  - **Theorem 1 (and Theorem 3 for k ≥ 5) is machine-checked relative to one explicit hypothesis**, `CurveWeil`
-    (`IndexK.theorem1'`, `theorem3'`): character sums along an absolutely irreducible curve, that is Perel'muter's theorem
-    with the Hasse–Weil bound, Castelnuovo's inequality and the facts on places used in the first part of the proof of
-    Lemma 13. `CurveWeil` is larger than Theorem 9 of the paper, so that part of Lemma 13 is not machine-checked.
-  - **Weil's bound on the line is proved in Lean** (`IndexK.Weil.weilPoly`: Lidl–Niederreiter Theorem 5.41 over F_p, hence
-    Lemmas 8, 10, 12). This proof, and only this one, uses two external libraries besides Mathlib:
+  - **Theorem 1 and Theorem 3 in all cases are machine-checked without any hypothesis** (`IndexK.theorem1_unconditional`,
+    `theorem3_unconditional`). The proofs of Lemmas 8, 10, 12 (Weil's bound on the line, proved in Lean as
+    `IndexK.Weil.weilPoly`) and of Lemma 13 use two external libraries besides Mathlib:
     [formal-papers](https://github.com/google-deepmind/formal-papers) (PaperLib) and
     [TauCeti](https://github.com/TauCetiProject/TauCeti), both Apache-2.0 and both written by AI, pinned by commit hash in
-    `lean/lakefile.toml`. One theorem is taken from them: for f ∈ F_q[X, Y] irreducible over the algebraic closure, of total
-    degree d, the number N of zeros in F_q² satisfies |N − q| ≤ (d−1)(d−2)√q + d³. The statements of this repository are
-    written with Mathlib's definitions only, so the libraries enter only through a kernel-checked proof; the modules used
-    contain no axiom (PaperLib as a whole does contain axioms, in modules not imported here). What was checked about them
-    is recorded in `lean/STATUS.md`, with the lists in `lean/audit/`.
+    `lean/lakefile.toml`. Taken from them: places of function fields, the Hasse–Weil bound, the genus formula for Kummer
+    extensions, Riemann's inequality, Kummer's theorem on places, and the number of points of an absolutely irreducible
+    plane curve. The statements of Theorems 1–3 are written with Mathlib's definitions only, so the libraries enter only
+    through kernel-checked proofs; the modules used contain no axiom (PaperLib as a whole does contain axioms, in modules
+    not imported here). What was checked about them is recorded in `lean/STATUS.md`, with the lists in `lean/audit/`.
+    A build from an empty folder through GitHub alone was not run.
+  - The Lean proof of Lemma 13 follows the printed one, with the same constants. The sharper bound of Remark 14(b) is
+    formalized only relative to a hypothesis (`CurveWeil`), and is not used.
   - Not formalized: Lemma 25(3), Lemma 30, Proposition 31 (Section 9).
   - Remarks on the paper made during the formalization (steps left implicit, hypotheses not needed): [`lean/FINDINGS.md`](lean/FINDINGS.md).
 - We did not find Theorems 1 and 2 in the literature; the search did not include MathSciNet.
@@ -129,4 +131,5 @@ python lemma_checks.py       # identity (2) of Lemma 10 and the formula of Lemma
 
 ## License
 
-Paper and text: CC BY 4.0 (`LICENSE`). Source code in `code/` and `lean/`: MIT (`code/LICENSE`).
+Paper and text: CC BY 4.0 (`LICENSE`). Source code in `code/` and `lean/`: MIT (`code/LICENSE`), except that `lean/IndexK/Curve/Model/Fiber.lean` and
+`lean/IndexK/Curve/Kummer/Basic.lean` contain proofs adapted from formal-papers and TauCeti (Apache-2.0, see the file headers).

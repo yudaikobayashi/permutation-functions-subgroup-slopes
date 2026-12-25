@@ -1,7 +1,7 @@
 import re, sys, os
 root = sys.argv[1]
 pk = {"PaperLib": root + "/.lake/packages/PaperLib", "TauCeti": root + "/.lake/packages/TauCeti", "IndexK": root, "scripts": root + "/.lake/packages/TauCeti"}
-todo = ["IndexK.Weil.Plane"]
+todo = sys.argv[2:] or ["IndexK"]   # roots; default: the whole project
 seen = set(); ext = set()
 imp = re.compile(r'^\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([\w.]+)', re.M)
 while todo:

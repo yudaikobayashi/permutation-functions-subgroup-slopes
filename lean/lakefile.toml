@@ -24,7 +24,8 @@ git = "https://github.com/TauCetiProject/TauCeti"
 rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
 
 # google-deepmind/formal-papers (Apache-2.0), package name PaperLib, commit of 2026-12-24.
-# Only the plane curve point count (13 modules of PaperLib) is imported, in IndexK/Weil/Plane.lean.
+# Imported: the plane curve point count (IndexK/Weil/Plane.lean) and the Hasse-Weil bound for
+# function fields (IndexK/Curve/).  No other part of PaperLib is imported.
 [[require]]
 name = "PaperLib"
 git = "https://github.com/google-deepmind/formal-papers"

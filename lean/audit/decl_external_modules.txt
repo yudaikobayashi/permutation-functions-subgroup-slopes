@@ -80,8 +80,10 @@ TauCeti.FieldTheory.FunctionField.AffineModel.IntegralClosure
 TauCeti.FieldTheory.FunctionField.AffineModel.Place
 TauCeti.FieldTheory.FunctionField.AffineModel.Prime
 TauCeti.FieldTheory.FunctionField.Basic
+TauCeti.FieldTheory.FunctionField.Consequences.GenusZero
 TauCeti.FieldTheory.FunctionField.Consequences.HighDegree
 TauCeti.FieldTheory.FunctionField.Consequences.PlaneModel
+TauCeti.FieldTheory.FunctionField.Consequences.RiemannInequality
 TauCeti.FieldTheory.FunctionField.ConstantExtension.Algebraic
 TauCeti.FieldTheory.FunctionField.ConstantExtension.Basic
 TauCeti.FieldTheory.FunctionField.ConstantExtension.Basis
@@ -100,7 +102,10 @@ TauCeti.FieldTheory.FunctionField.Different.Complementary
 TauCeti.FieldTheory.FunctionField.Different.Derivative
 TauCeti.FieldTheory.FunctionField.Different.Divisor
 TauCeti.FieldTheory.FunctionField.Different.Hurwitz
+TauCeti.FieldTheory.FunctionField.Different.Localization
+TauCeti.FieldTheory.FunctionField.Different.Radical
 TauCeti.FieldTheory.FunctionField.Different.Tame
+TauCeti.FieldTheory.FunctionField.Different.Tower
 TauCeti.FieldTheory.FunctionField.Differential.CanonicalDivisor
 TauCeti.FieldTheory.FunctionField.Differential.Cotrace
 TauCeti.FieldTheory.FunctionField.Differential.Dimension
@@ -126,6 +131,7 @@ TauCeti.FieldTheory.FunctionField.Place.Existence
 TauCeti.FieldTheory.FunctionField.Place.Extension.Basic
 TauCeti.FieldTheory.FunctionField.Place.Extension.Decomposition
 TauCeti.FieldTheory.FunctionField.Place.Extension.Degree
+TauCeti.FieldTheory.FunctionField.Place.Extension.Eisenstein
 TauCeti.FieldTheory.FunctionField.Place.Extension.Existence
 TauCeti.FieldTheory.FunctionField.Place.Extension.Fibre
 TauCeti.FieldTheory.FunctionField.Place.Extension.Fundamental
@@ -135,6 +141,7 @@ TauCeti.FieldTheory.FunctionField.Place.Extension.Inertia
 TauCeti.FieldTheory.FunctionField.Place.Extension.IntegralBasis.AlmostEverywhere
 TauCeti.FieldTheory.FunctionField.Place.Extension.IntegralBasis.Basic
 TauCeti.FieldTheory.FunctionField.Place.Extension.Kummer
+TauCeti.FieldTheory.FunctionField.Place.Extension.Radical
 TauCeti.FieldTheory.FunctionField.Place.Extension.ResidueField
 TauCeti.FieldTheory.FunctionField.Place.Extension.Tower
 TauCeti.FieldTheory.FunctionField.Place.Filtration
@@ -145,6 +152,7 @@ TauCeti.FieldTheory.FunctionField.Place.RatFunc.Order
 TauCeti.FieldTheory.FunctionField.Place.Zeros
 TauCeti.FieldTheory.FunctionField.PlaneCurve.Basic
 TauCeti.FieldTheory.FunctionField.PlaneCurve.ConstantField
+TauCeti.FieldTheory.FunctionField.Radical.Genus
 TauCeti.FieldTheory.FunctionField.Repartition.Basic
 TauCeti.FieldTheory.FunctionField.Repartition.Cokernel
 TauCeti.FieldTheory.FunctionField.Repartition.IndexOfSpecialty
@@ -169,6 +177,9 @@ TauCeti.FieldTheory.IntermediateField.Adjoin.Transcendental
 TauCeti.FieldTheory.IntermediateField.FieldRange
 TauCeti.FieldTheory.IntermediateField.LinearDisjoint
 TauCeti.FieldTheory.IntermediateField.ScalarTower
+TauCeti.FieldTheory.Kummer.Extension
+TauCeti.FieldTheory.Minpoly
+TauCeti.FieldTheory.Minpoly.DegreeBound
 TauCeti.FieldTheory.Minpoly.IsIntegrallyClosedIn
 TauCeti.FieldTheory.Normal.FixedField
 TauCeti.FieldTheory.PurelyInseparable.Embedding
@@ -194,6 +205,8 @@ TauCeti.RingTheory.Coherent.Basic
 TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
 TauCeti.RingTheory.DedekindDomain.Different.Basic
 TauCeti.RingTheory.DedekindDomain.Different.Derivative
+TauCeti.RingTheory.DedekindDomain.Different.Localization
+TauCeti.RingTheory.DedekindDomain.Different.Tower
 TauCeti.RingTheory.DedekindDomain.Factorization
 TauCeti.RingTheory.DedekindDomain.Ideal.Basic
 TauCeti.RingTheory.DedekindDomain.IntegralClosure
@@ -210,6 +223,7 @@ TauCeti.RingTheory.Japanese
 TauCeti.RingTheory.KrullDimension.Regular
 TauCeti.RingTheory.Length
 TauCeti.RingTheory.Length.Endomorphism
+TauCeti.RingTheory.LocalRing.Basic
 TauCeti.RingTheory.LocalRing.MaximalIdeal.Square
 TauCeti.RingTheory.LocalRing.ProjectiveDimension
 TauCeti.RingTheory.Localization.Integral
@@ -222,6 +236,7 @@ TauCeti.RingTheory.Polynomial.Gauss.Valuation.Basic
 TauCeti.RingTheory.Polynomial.HeightOneSpectrum
 TauCeti.RingTheory.Polynomial.Resultant.Basic
 TauCeti.RingTheory.Polynomial.Resultant.Discriminant
+TauCeti.RingTheory.QuasiFinite.Basic
 TauCeti.RingTheory.QuotSMulTop
 TauCeti.RingTheory.Regular.ProjectiveDimension
 TauCeti.RingTheory.Regular.RegularSequence
