@@ -10,8 +10,8 @@ Notation: p is a prime, k divides p−1, C is the subgroup of index k in F_p^*, 
 of homologies with centre P and axis B (P ∉ B), k = (p−1)/|H|. If k ≤ 4, or p > k^10, then Π is Desarguesian.
 
 For k = 2 and k = 3 the statement of Theorem 1 holds for all p (Propositions 28 and 29; proved here again in a
-few lines each). Both are known: k = 2 follows from the Rédei–Megyesi theorem (in terms of functions: Stothers 1990; R. J. Evans, Greene and
-Niederreiter 1992), and k = 3 from Gács 2003 or Ball–Gács 2009. For k = 6 Theorem 1 fails for p = 13, 19, 31, 37 (explicit non-affine f). For k = 5 nothing is known for
+few lines each). Both are known: k = 2 follows from the Rédei–Megyesi theorem (in terms of functions: Stothers 1990, Theorem 2; R. J. Evans, Greene and
+Niederreiter 1992, Theorem 1 with q = p), and k = 3 from Gács 2003 or Ball–Gács 2009. For k = 6 Theorem 1 fails for p = 13, 19, 31, 37 (explicit non-affine f). For k = 5 nothing is known for
 61 ≤ p < 5^10.
 
 **Proposition 31 (no Weil bound).** Let k ≥ 3 and (p−1)/k ≥ 5k² + 4k + 1. Then the whole graph of f lies on a curve Φ = 0 with
@@ -70,10 +70,12 @@ proof. p = 13 is a case distinction with 52 cases, printed in Appendix A.
 - **Literature.** Read in full: Ball–Gács (preprint of 10 Nov 2008; the journal data and the number of Theorem 2.4 were confirmed,
   the numbers of Conjecture 2.5 and Corollary 3.3 only in the preprint), Perel'muter 1969 (Russian original), Xiong–Yip
   (arXiv:2604.04126). Also read: Wan–Mullen–Shiue, Proc. Edinburgh Math. Soc. 38 (1995) 133–149 (bounds, in terms of the degree
-  of f, for the number of c such that f(x) + cx is a permutation). Not read (records, abstracts or quotations only, and not used in proofs): Gács 2003, Lovász–Schrijver 1981,
-  Rédei 1970, Carlitz 1960, McConnel 1963, Evans 1989, Ostrom 1957, Lidl–Niederreiter, Stichtenoth (see above),
-  Stothers, Glasgow Math. J. 32 (1990) 165–171, and R. J. Evans–Greene–Niederreiter, Michigan Math. J. 39 (1992) 405–413 (these
-  two: zbMATH reviews only).
+  of f, for the number of c such that f(x) + cx is a permutation). Also read in full: Stothers, Glasgow Math. J. 32 (1990) 165–171, and
+  R. J. Evans–Greene–Niederreiter, Michigan Math. J. 39 (1992) 405–413 (both contain the case k = 2: Stothers, Theorem 2;
+  Evans–Greene–Niederreiter, Theorem 1 with q = p), and Lovász–Schrijver 1981; none of the three treats k ≥ 3.
+  Read in part: McConnel 1963 (pp. 127–129, statement of Theorem 1), Ostrom 1957 (Theorem 9).
+  Not read (records, abstracts or quotations only, and not used in proofs): Gács 2003, Rédei 1970, Carlitz 1960, Evans 1989,
+  Lidl–Niederreiter, Stichtenoth (see above).
 - **Checking.** Not peer reviewed. The new arguments of this version (Lemma 25, Lemmas 26 and 27, Propositions 28 and 29) were
   proved again by separate AI runs that were given only the statements; the extension of Section 7 from p ≥ 53 to p ≥ 17 was
   checked step by step by another run; the finished text of the new parts was then read line by line by a further run, which
