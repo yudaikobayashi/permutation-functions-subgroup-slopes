@@ -1,5 +1,5 @@
 name = "indexk"
-version = "0.1.0"
+version = "0.2.0"
 keywords = ["math"]
 defaultTargets = ["IndexK"]
 
@@ -8,10 +8,27 @@ pp.unicode.fun = true
 relaxedAutoImplicit = false
 maxSynthPendingDepth = 3
 
+# Lean 4 v4.37.0. All three dependencies are pinned to full commit hashes
+# (the same hashes are recorded in lake-manifest.json).
+
+# Mathlib, tag v4.37.0
 [[require]]
 name = "mathlib"
-scope = "leanprover-community"
-rev = "v4.37.0-rc1"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+# TauCetiProject/TauCeti (Apache-2.0), tag v4.37.0
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+
+# google-deepmind/formal-papers (Apache-2.0), package name PaperLib, commit of 2026-12-24.
+# Only the plane curve point count (13 modules of PaperLib) is imported, in IndexK/Weil/Plane.lean.
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "da9b15ab8c9721efc19d9b9763e6ece65ddc7db7"
 
 [[lean_lib]]
 name = "IndexK"

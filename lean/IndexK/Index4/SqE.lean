@@ -223,8 +223,8 @@ theorem lineQ_mem (a b c : F) : lineQ a b c ∈ PolLT F (1 + 1) (1 + 1) := by
   · intro j k hk
     rw [lineQ, coeff_add, coeff_C, coeff_C_mul, coeff_X]
     have hk0 : k ≠ 0 := by omega
-    have hk1 : (1 : ℕ) ≠ k := by omega
-    split_ifs <;> simp [coeff_C, coeff_X, hk0, hk1]
+    have hk1' : k ≠ 1 := by omega
+    split_ifs <;> simp [coeff_C, coeff_X, hk0, hk1']
 
 end E
 

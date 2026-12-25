@@ -18,7 +18,7 @@ deg_x Φ + deg_y Φ ≤ k, and on the union of at most k/2 absolutely irreducibl
 conjecture of Ball and Gács for these f.)
 
 Paper: [`paper/main.pdf`](paper/main.pdf) (24 pages). Lean 4 formalization: [`lean/`](lean/) (Theorem 2 and Theorem 3 for k ≤ 4
-without hypotheses; Theorem 1 relative to two forms of Weil's bound; see below).
+without hypotheses; Theorem 1 relative to one statement on character sums along curves; see below).
 
 > Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.
 
@@ -56,7 +56,7 @@ proof. p = 13 is a case distinction with 52 cases, printed in Appendix A.
   bound through Theorem 1.
 - **Proposition 31 (whole graph on a curve of degree ≤ k).** By hand, self-contained.
 - **Theorem 1 (k ≥ 3, p > k^10).** The only result that depends on Weil's bound (Lemmas 10, 12: character sums of rational
-  functions on the line; Lemma 13: character sums along a curve). Formalized in Lean 4 relative to exactly these two inputs
+  functions on the line; Lemma 13: character sums along a curve). Formalized in Lean 4: the bound on the line is proved there, the one along curves is a hypothesis
   (`lean/STATUS.md`). By hand, using Perel'muter's theorem (read), the Hasse–Weil bound and Castelnuovo's
   inequality. The last two are cited from Stichtenoth's book, which was not consulted: the number of the Hasse–Weil bound
   (Theorem 5.2.3) was confirmed from the publisher's abstract of Chapter 5; the number and statement of Castelnuovo's inequality
@@ -78,15 +78,24 @@ proof. p = 13 is a case distinction with 52 cases, printed in Appendix A.
   Finally, two further runs were given only the statements (extracted by a separate run), proved all of them again before
   reading the printed proofs, and then compared line by line: one for the first version of the text, one for the parts added
   later including all rows of Appendix A. They found no error.
-- **Lean 4 (Mathlib), no `sorry`, standard axioms only** (`lean/`, about 13,600 lines; details in [`lean/STATUS.md`](lean/STATUS.md)):
+- **Lean 4 (Mathlib), no `sorry`, standard axioms only** (`lean/`, about 15,600 lines; details in [`lean/STATUS.md`](lean/STATUS.md)):
   - **Theorem 2, Propositions 28 and 29, and Theorem 3 for k ≤ 4 are machine-checked without any hypothesis**
     (`IndexK.theorem2`, `propK2`, `propK3`, `theorem3_small`). Theorem 3 is stated with Mathlib's
     `Configuration.ProjectivePlane` and concludes with an incidence-preserving bijection onto PG(2,p). The case p = 13 is the
     table of Appendix A, checked by kernel evaluation.
-  - **Theorem 1 (and Theorem 3 for k ≥ 5) is machine-checked relative to two explicit hypotheses**: `WeilPoly`
-    (Lidl–Niederreiter Theorem 5.41 over F_p) and `CurveWeil` (character sums along an absolutely irreducible curve:
-    Perel'muter's theorem with the Hasse–Weil bound, Castelnuovo's inequality and the facts on places used in the first part
-    of the proof of Lemma 13). `CurveWeil` is larger than Theorem 9 of the paper, so that part of Lemma 13 is not machine-checked.
+  - **Theorem 1 (and Theorem 3 for k ≥ 5) is machine-checked relative to one explicit hypothesis**, `CurveWeil`
+    (`IndexK.theorem1'`, `theorem3'`): character sums along an absolutely irreducible curve, that is Perel'muter's theorem
+    with the Hasse–Weil bound, Castelnuovo's inequality and the facts on places used in the first part of the proof of
+    Lemma 13. `CurveWeil` is larger than Theorem 9 of the paper, so that part of Lemma 13 is not machine-checked.
+  - **Weil's bound on the line is proved in Lean** (`IndexK.Weil.weilPoly`: Lidl–Niederreiter Theorem 5.41 over F_p, hence
+    Lemmas 8, 10, 12). This proof, and only this one, uses two external libraries besides Mathlib:
+    [formal-papers](https://github.com/google-deepmind/formal-papers) (PaperLib) and
+    [TauCeti](https://github.com/TauCetiProject/TauCeti), both Apache-2.0 and both written by AI, pinned by commit hash in
+    `lean/lakefile.toml`. One theorem is taken from them: for f ∈ F_q[X, Y] irreducible over the algebraic closure, of total
+    degree d, the number N of zeros in F_q² satisfies |N − q| ≤ (d−1)(d−2)√q + d³. The statements of this repository are
+    written with Mathlib's definitions only, so the libraries enter only through a kernel-checked proof; the modules used
+    contain no axiom (PaperLib as a whole does contain axioms, in modules not imported here). What was checked about them
+    is recorded in `lean/STATUS.md`, with the lists in `lean/audit/`.
   - Not formalized: Lemma 25(3), Lemma 30, Proposition 31 (Section 9).
   - Remarks on the paper made during the formalization (steps left implicit, hypotheses not needed): [`lean/FINDINGS.md`](lean/FINDINGS.md).
 - We did not find Theorems 1 and 2 in the literature; the search did not include MathSciNet.
@@ -115,7 +124,8 @@ python lemma_checks.py       # identity (2) of Lemma 10 and the formula of Lemma
   `g++ -O2 -o es exhaustive_search.cpp && ./es 13 6 sol_13_6.txt && ./es 19 6 sol_19_6.txt` (second exhaustive search; prints
   the number of solutions and of affine ones), then `python check_examples.py`; the other `check_*.py` run without arguments.
 - Paper: `cd paper && pdflatex main.tex` twice.
-- Lean: `cd lean && lake exe cache get && lake build` (Lean 4 v4.37.0-rc1, Mathlib of the same tag).
+- Lean: `cd lean && lake exe cache get && lake build` (Lean 4 v4.37.0, Mathlib of the same tag). Lake also downloads the two
+  external libraries (several GB) and compiles about 1,100 modules of TauCeti (about an hour).
 
 ## License
 

@@ -73,7 +73,7 @@ lemma polG_coeff (A B : ℕ) (c : Fin B → degreeLT F A) (m : ℕ) :
     simp [polG]
   have h0 : (polG F A B c).coeff m = ∑ j : Fin B, if (j : ℕ) = m then (c j : F[X]) else 0 := by
     rw [h00, finsetSum_coeff]
-    exact Finset.sum_congr rfl fun j _ => coeff_monomial_apply
+    exact Finset.sum_congr rfl fun j _ => coeff_monomial_apply.trans (if_congr eq_comm rfl rfl)
   rw [h0]
   split_ifs with h
   · rw [Finset.sum_eq_single (⟨m, h⟩ : Fin B)]

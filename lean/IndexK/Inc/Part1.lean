@@ -89,10 +89,10 @@ theorem co2_surj (A B : ℕ) : (PolLT F A B).map (co2 A B) = ⊤ := by
     · rw [coeff_monomial_apply, if_pos rfl, finsetSum_coeff, Finset.sum_eq_single k0]
       · rw [coeff_monomial_apply, if_pos rfl]
       · intro k' _ hk'
-        rw [coeff_monomial_apply, if_neg (fun h => hk' (Fin.ext h))]
+        rw [coeff_monomial_apply, if_neg (fun h => hk' (Fin.ext h.symm))]
       · simp
     · intro j' _ hj'
-      rw [coeff_monomial_apply, if_neg (fun h => hj' (Fin.ext h))]; simp
+      rw [coeff_monomial_apply, if_neg (fun h => hj' (Fin.ext h.symm))]; simp
     · simp
 
 theorem finrank_PolLT (A B : ℕ) : Module.finrank F (PolLT F A B) = A * B := by
